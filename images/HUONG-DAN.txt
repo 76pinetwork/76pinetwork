@@ -1,0 +1,9 @@
+Bo anh san pham vao thu muc nay, dat ten DUNG nhu sau (duoi .jpg, chu thuong):
+  sa.jpg    = Tinh dau Sa Chanh
+  tram.jpg  = Tinh dau Tram Gio
+  bac.jpg   = Tinh dau Bac Ha
+  buoi.jpg  = Tinh dau Vo Buoi
+  oai.jpg   = Tinh dau Oai Huong (Lavender)
+  que.jpg   = Tinh dau Que Vo
+Khuyen nghi: anh dung (chieu cao > chieu rong), khoang 600 x 800 px, moi anh duoi 300 KB.
+San pham nao chua co anh thi web van hien hinh chai ve san.
