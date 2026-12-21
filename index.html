@@ -68,6 +68,9 @@ details{background:#fff;border:1px solid var(--line);border-radius:16px;margin-t
 .cn span{display:flex;gap:8px;margin-top:8px}.cn a{flex:1;min-height:42px;display:flex;align-items:center;justify-content:center;border-radius:999px;color:#fff;text-decoration:none;font:600 15px 'Be Vietnam Pro',sans-serif}
 .cn a.g{background:var(--sage)}.cn a.z{background:var(--amber)}
 .soc{display:flex;gap:10px;margin:14px 0}.soc a{flex:1;min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;color:#fff;text-decoration:none;font:700 17px 'Be Vietnam Pro',system-ui,sans-serif}.soc svg{width:24px;height:24px}.soc .fb{background:#1877F2}.soc .zl{background:#0068FF}
+.top{padding-top:12px;padding-bottom:12px}
+.tg strong,.tg .sl,.tg .sl2{white-space:nowrap;display:block;width:max-content;margin-left:auto;margin-right:auto}
+.lg img{height:clamp(34px,10vw,48px);width:auto}
 </style></head>
 <body>
 <header class="top"><a class="lg" href="#/"><img src="/images/logo-header.png" alt="MINHTUBIO – Bio Natural Oils" width="66" height="38"></a><div class="tg"><strong>TINH DẦU THIÊN NHIÊN MINHTUBIO</strong><p class="sl">Hương Sả Miền Ấn Trà</p><p class="sl2">Quà tặng vô giá từ thiên nhiên</p></div></header>
@@ -172,9 +175,6 @@ function about(){app.innerHTML=`<div style="text-align:center;margin-top:6px"><i
 function route(){let hs=location.hash.replace(/^#\/?/,"");if(location.hash===""&&/^\/san-pham(\/|$)/.test(location.pathname))hs="sp";else if(/^\/san-pham(\/|$)/.test(location.pathname)&&location.hash!==""&&history.replaceState)history.replaceState(null,"","/"+location.hash);const h=hs.split("/"),r=h[0]||"home";
  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.r===(r==="home"||r===""?"home":r)));
  ({home,sp:()=>h[1]?detail(h[1],h[2]):list(),cn:guide,ve:about}[r]||home)();scrollTo(0,0)}
-function fitHead(){return;const t=document.querySelector(".tg strong"),s=document.querySelector(".tg .sl"),box=document.querySelector(".tg");if(!t||!s||!box)return;
- const w=box.clientWidth-2;if(w<=0)return;
- const fit=(el,max,min)=>{let f=max;el.style.fontSize=f+"px";while(el.scrollWidth>w&&f>min){f-=.25;el.style.fontSize=f+"px"}return f};
- const ft=fit(t,13.5,9);fit(s,Math.min(14,ft-1),8)}
-addEventListener("hashchange",route);route();fitHead();addEventListener("resize",fitHead);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitHead);
+function fitHead(){const box=document.querySelector(".tg");if(!box)return;const w=box.clientWidth;if(w<=0)return;[[".tg strong",20,10],[".tg .sl",19,11],[".tg .sl2",16,10]].forEach(a=>{const el=document.querySelector(a[0]);if(!el)return;let f=a[1];el.style.fontSize=f+"px";while(el.offsetWidth>w&&f>a[2]){f-=.25;el.style.fontSize=f+"px"}})}
+addEventListener("hashchange",route);route();fitHead();addEventListener("resize",fitHead);addEventListener("load",fitHead);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitHead);
 </script></body></html>
