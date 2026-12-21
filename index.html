@@ -80,6 +80,11 @@ details{background:#fff;border:1px solid var(--line);border-radius:16px;margin-t
 .chips.f::-webkit-scrollbar{display:none}
 .chips.f button{flex:none;padding:3px 11px;font-size:12.5px;line-height:1.5;white-space:nowrap;border-width:1.3px}
 .sub.fh{margin:5px 0 2px;font-size:12px;line-height:1.3}
+.top,#nav,#gap{transition:transform .28s ease}
+.hid .top{transform:translateY(-110%)}
+.hid #nav{transform:translateY(calc(100% + 64px + env(safe-area-inset-bottom)))}
+.hid #gap{transform:translateY(100%)}
+@media (prefers-reduced-motion:reduce){.top,#nav,#gap{transition:none}}
 </style></head>
 <body>
 <header class="top"><a class="lg" href="#/"><img src="/images/logo-header.png" alt="MINHTUBIO – Bio Natural Oils" width="66" height="38"></a><div class="tg"><strong>TINH DẦU THIÊN NHIÊN MINHTUBIO</strong><p class="sl">Hương Sả Miền Ấn Trà</p><p class="sl2">Quà tặng vô giá từ thiên nhiên</p></div></header>
@@ -188,4 +193,10 @@ function route(){let hs=location.hash.replace(/^#\/?/,"");if(location.hash===""&
  ({home,sp:()=>h[1]?detail(h[1],h[2]):list(),cn:guide,ve:about}[r]||home)();scrollTo(0,0)}
 function fitHead(){const box=document.querySelector(".tg");if(!box)return;const w=box.clientWidth;if(w<=0)return;[[".tg strong",20,10],[".tg .sl",19,11],[".tg .sl2",16,10]].forEach(a=>{const el=document.querySelector(a[0]);if(!el)return;let f=a[1];el.style.fontSize=f+"px";while(el.offsetWidth>w&&f>a[2]){f-=.25;el.style.fontSize=f+"px"}})}
 addEventListener("hashchange",route);route();fitHead();addEventListener("resize",fitHead);addEventListener("load",fitHead);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitHead);
+
+(function(){let last=scrollY,tick=false;const B=document.body;
+function upd(){tick=false;const y=Math.max(0,scrollY),d=y-last,end=y+innerHeight>=document.documentElement.scrollHeight-6;
+if(y<60||end||d<-8){B.classList.remove("hid");last=y}else if(d>8){B.classList.add("hid");last=y}}
+addEventListener("scroll",()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
+addEventListener("hashchange",()=>{B.classList.remove("hid");last=0})})();
 </script></body></html>
