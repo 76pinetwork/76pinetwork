@@ -197,12 +197,12 @@ function list(){let h=`<div class="sec" style="margin-top:4px"><h2>Sản phẩm 
 function detail(a,b){let l=LINES.find(x=>x.id===a),id=b;if(!l){l=LINES[0];id=a}const p=byId(id);if(!p||!l.items.includes(id)){location.hash="#/sp";return}
  const head=`<a class="back" href="#/sp">← Danh sách sản phẩm</a><div style="display:flex;gap:14px;align-items:center">${pic(p,'style="width:96px;height:128px;flex:none"',l)}<div><h1 style="font-size:24px">${esc(l.name(p))} MINHTUBIO</h1>${l.sizes?`<small>${l.sizes}</small>`:""}</div></div>`,
  cta="";
- if(p.id==="lausan"){app.innerHTML=head+`<div class="box"><p style="margin:0">${esc(p.d0)}</p></div>`+cta+'<p class="cp">© MINHTUBIO · Hương thơm Miền Ấn Trà</p>';return}
+ if(p.id==="lausan"){app.innerHTML=head+`<div class="box"><p style="margin:0">${esc(p.d0)}</p></div>`+cta+'<p class="cp">© MINHTUBIO · Hương Sả Miền Ấn Trà</p>';return}
  const info=`<div class="box"><dl><dt>Tên khoa học</dt><dd><i>${esc(p.sci)}</i></dd><dt>Bộ phận chiết xuất</dt><dd>${esc(p.part)}</dd><dt>Phương pháp</dt><dd>${esc(p.met)}</dd><dt>Đặc trưng tầng hương</dt><dd>${esc(p.note)}</dd><dt>Công dụng nổi bật</dt><dd>${p.uses.map(esc).join("; ")}</dd></dl></div>`;
  let use;
  if(l.id==="nc"){const L=["Khuếch tán / xông đèn","Xoa bóp (pha loãng)","Ngâm chân","Treo xe"];use=`<div class="box"><h3>Hướng dẫn sử dụng</h3><dl>${L.map((x,i)=>`<dt>${x}</dt><dd>${esc(p.d[i])}</dd>`).join("")}</dl></div>`}
  else use=`<div class="box"><h3>Hướng dẫn sử dụng</h3><p style="margin:6px 0 0">${l.id==="xt"?"Xịt nhẹ vào không gian cần làm thơm hoặc khử mùi. Không xịt vào mắt, vào người hoặc thú cưng.":"Treo ở nơi thoáng trong xe, tránh ánh nắng trực tiếp và không che tầm nhìn khi lái."} Để xa tầm tay trẻ em.</p></div>`;
- app.innerHTML=head+info+use+`<p class="cp">© MINHTUBIO · Hương thơm Miền Ấn Trà</p>`+cta}
+ app.innerHTML=head+info+use+`<p class="cp">© MINHTUBIO · Hương Sả Miền Ấn Trà</p>`+cta}
 function guide(){app.innerHTML=`<div class="sec" style="margin-top:4px"><h2>Phân biệt tinh dầu thiên nhiên và hương liệu hóa học</h2></div>
 <div class="box"><ul class="l"><li>Xem nhãn: tinh dầu thật ghi tên khoa học, ghi “100% tinh dầu”, không có chữ “hương liệu” hay “fragrance”.</li><li>Tinh dầu thật đậm đặc, bay hơi dần; hương đổi theo thời gian (đầu, giữa, đáy), còn hương liệu thường thơm nồng và đơn điệu.</li><li>Tinh dầu không tan trong nước, nổi thành váng dầu.</li><li>Nên chọn chai thủy tinh sẫm màu, bảo quản nơi khô mát, tránh nắng.</li><li>Giá quá rẻ so với nguyên liệu là dấu hiệu cần cân nhắc.</li></ul><p class="sub">Đây là mẹo tham khảo, không thay thế kiểm nghiệm.</p></div>
 <div class="sec"><h2>Mẹo sử dụng tinh dầu</h2><p class="sub">Bấm vào từng mục để xem.</p></div>${TIPS.map((t,k)=>`<details${k===0?" open":""}><summary>${t[0]}</summary><ul>${t[1].map(x=>`<li>${x}</li>`).join("")}</ul></details>`).join("")}<div class="sec"><h2>Công thức phối hương tại nhà</h2><p class="sub">Các công thức tính cho máy khuếch tán 100 ml nước, trừ khi ghi khác.</p></div><div class="box"><h3>Nguyên tắc phối hương</h3><ul class="l">${MIX.map(x=>`<li>${x}</li>`).join("")}</ul></div>${COMBOS.map((g,k)=>`<details${k===0?" open":""}><summary>${g[0]}</summary><ul>${g[1].map(c=>`<li><b>${c[0]}:</b> ${c[1]}</li>`).join("")}</ul></details>`).join("")}${footH()}`}
@@ -224,7 +224,7 @@ function gallery(){let h='<div class="sec"><h2>Danh mục hình ảnh sản ph�
  app.innerHTML=h+`${footH()}`;app.querySelectorAll(".gt").forEach(a=>a.onclick=e=>{e.preventDefault();openLb(a)})}
 const IMV="?v=20261223";
 const T0=document.title,D0=(document.querySelector('meta[name="description"]')||{}).content||"";
-const footH=()=>`<p class="cp">© MINHTUBIO · Hương thơm Miền Ấn Trà</p>`;
+const footH=()=>`<p class="cp">© MINHTUBIO · Hương Sả Miền Ấn Trà</p>`;
 function fitHead(){const box=document.querySelector(".tg");if(!box)return;const w=box.clientWidth;if(w<=0)return;[[".tg strong",20,10],[".tg .sl",19,11],[".tg .sl2",16,10]].forEach(a=>{const el=document.querySelector(a[0]);if(!el)return;let f=a[1];el.style.fontSize=f+"px";while(el.offsetWidth>w&&f>a[2]){f-=.25;el.style.fontSize=f+"px"}})}
 addEventListener("hashchange",route);route();fitHead();addEventListener("resize",fitHead);addEventListener("load",fitHead);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitHead);
 
