@@ -164,7 +164,7 @@ const SAFE="Thông tin mang tính tham khảo theo kinh nghiệm sử dụng, kh
 const $=s=>document.querySelector(s),app=$("#app"),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").toLowerCase().trim();
 const bottle=c=>`<svg viewBox="0 0 64 96" aria-hidden="true"><rect x="24" y="2" width="16" height="14" rx="4" fill="#26302B"/><rect x="27" y="14" width="10" height="9" fill="#8a7a62"/><rect x="10" y="22" width="44" height="70" rx="12" fill="${c}"/><rect x="18" y="44" width="28" height="30" rx="5" fill="#fff" opacity=".9"/><path d="M32 50c-4 6-5 8-5 11a5 5 0 0 0 10 0c0-3-1-5-5-11z" fill="${c}"/></svg>`;
-const pic=(p,st,l)=>`<img class="pic" src="/images/${p.id}${l?"-"+l.id:""}.jpg${IMV}" alt="Tinh dầu ${esc(p.n)} MINHTUBIO" loading="lazy" ${st||""} onerror="if(!this.dataset.f){this.dataset.f=1;this.src='/images/${p.id}.jpg${IMV}'}else{this.outerHTML=bottle('${COL[p.id]}')}">`;
+const pic=(p,st,l)=>`<img class="pic" src="/images/${p.id}${l?"-"+l.id:""}.jpg${IMV}" alt="Tinh dầu ${esc(p.n)} MINHTUBIO" loading="lazy" ${st||""} onerror="if(!this.dataset.f&&${GEN(l)}){this.dataset.f=1;this.src='/images/${p.id}.jpg${IMV}'}else{this.outerHTML=bottle('${COL[p.id]}')}">`;
 const byId=id=>P.find(p=>p.id===id);
 const nameOf=id=>NEEDS.find(n=>n[0]===id)[2];
 
@@ -214,7 +214,7 @@ ${footH()}`;}
 function route(){let hs=location.hash.replace(/^#\/?/,"");if(location.hash===""&&/^\/san-pham(\/|$)/.test(location.pathname))hs="sp";else if(/^\/san-pham(\/|$)/.test(location.pathname)&&location.hash!==""&&history.replaceState)history.replaceState(null,"","/"+location.hash);document.title=T0;{const md=document.querySelector('meta[name="description"]');if(md)md.content=D0}const h=hs.split("/"),r=h[0]||"home";
  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.r===(r==="home"||r===""?"home":r==="hinh"?"sp":r)));
  ({home,sp:()=>h[1]?detail(h[1],h[2]):list(),hinh:gallery,cn:guide,ve:about}[r]||home)();scrollTo(0,0)}
-const gimg=(p,l)=>`<span class="gi"><img src="/images/${p.id}-${l.id}.jpg${IMV}" alt="${esc(l.name(p))} MINHTUBIO" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='/images/${p.id}.jpg${IMV}'}else{var q=this.parentNode;q.classList.add('nb');q.innerHTML=bottle('${COL[p.id]}')}"></span>`;
+const gimg=(p,l)=>`<span class="gi"><img src="/images/${p.id}-${l.id}.jpg${IMV}" alt="${esc(l.name(p))} MINHTUBIO" loading="lazy" onerror="if(!this.dataset.f&&${GEN(l)}){this.dataset.f=1;this.src='/images/${p.id}.jpg${IMV}'}else{var q=this.parentNode;q.classList.add('nb');q.innerHTML=bottle('${COL[p.id]}')}"></span>`;
 function closeLb(){const d=document.getElementById("lb");if(d)d.classList.remove("on");document.body.classList.remove("lbo")}
 function openLb(a){let d=document.getElementById("lb");if(!d){d=document.createElement("div");d.id="lb";d.innerHTML='<div class="lbx"><button id="lbc" aria-label="Đóng">✕</button><div id="lbi"></div><b id="lbt"></b><a id="lbg" class="btn" href="#">Xem chi tiết sản phẩm</a></div>';document.body.appendChild(d);d.onclick=e=>{if(e.target===d||e.target.id==="lbc"||e.target.id==="lbg")closeLb()};addEventListener("keydown",e=>{if(e.key==="Escape")closeLb()})}
  const im=a.querySelector("img");document.getElementById("lbi").innerHTML=im?`<img src="${im.currentSrc||im.src}" alt="">`:a.querySelector(".gi").innerHTML;
@@ -222,7 +222,8 @@ function openLb(a){let d=document.getElementById("lb");if(!d){d=document.createE
 function gallery(){let h='<div class="sec"><h2>Danh mục hình ảnh sản phẩm</h2><p class="sub">Hình ảnh các sản phẩm MINHTUBIO. Bấm vào hình để xem lớn hơn.</p></div>';
  LINES.forEach(l=>{h+=`<h3 style="margin:20px 0 0">${l.t}</h3><div class="gal">`+l.items.map(byId).map(p=>`<a class="gt" href="#/sp/${l.id}/${p.id}" data-t="${esc(l.name(p))}">${gimg(p,l)}<b>${esc(l.name(p))}</b></a>`).join("")+"</div>"});
  app.innerHTML=h+`${footH()}`;app.querySelectorAll(".gt").forEach(a=>a.onclick=e=>{e.preventDefault();openLb(a)})}
-const IMV="?v=20261223";
+const IMV="?v=20261223c";
+const GEN=l=>(!l||l.id==="nc"||l.id==="ls")?1:0;
 const T0=document.title,D0=(document.querySelector('meta[name="description"]')||{}).content||"";
 const footH=()=>`<p class="cp">© MINHTUBIO · Hương Sả Miền Ấn Trà</p>`;
 function fitHead(){const box=document.querySelector(".tg");if(!box)return;const w=box.clientWidth;if(w<=0)return;[[".tg strong",20,10],[".tg .sl",19,11],[".tg .sl2",16,10]].forEach(a=>{const el=document.querySelector(a[0]);if(!el)return;let f=a[1];el.style.fontSize=f+"px";while(el.offsetWidth>w&&f>a[2]){f-=.25;el.style.fontSize=f+"px"}})}
