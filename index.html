@@ -165,7 +165,7 @@ const safeH=()=>`<p class="safe2"><b>Lưu ý an toàn:</b> Không uống, tránh
 const $=s=>document.querySelector(s),app=$("#app"),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").toLowerCase().trim();
 const bottle=c=>`<svg viewBox="0 0 64 96" aria-hidden="true"><rect x="24" y="2" width="16" height="14" rx="4" fill="#26302B"/><rect x="27" y="14" width="10" height="9" fill="#8a7a62"/><rect x="10" y="22" width="44" height="70" rx="12" fill="${c}"/><rect x="18" y="44" width="28" height="30" rx="5" fill="#fff" opacity=".9"/><path d="M32 50c-4 6-5 8-5 11a5 5 0 0 0 10 0c0-3-1-5-5-11z" fill="${c}"/></svg>`;
-const pic=(p,st,l)=>`<img class="pic" src="/images/${p.id}${l?"-"+l.id:""}.jpg" alt="Tinh dầu ${esc(p.n)} MINHTUBIO" loading="lazy" ${st||""} onerror="if(!this.dataset.f){this.dataset.f=1;this.src='/images/${p.id}.jpg'}else{this.outerHTML=bottle('${COL[p.id]}')}">`;
+const pic=(p,st,l)=>`<img class="pic" src="/images/${p.id}${l?"-"+l.id:""}.jpg${IMV}" alt="Tinh dầu ${esc(p.n)} MINHTUBIO" loading="lazy" ${st||""} onerror="if(!this.dataset.f){this.dataset.f=1;this.src='/images/${p.id}.jpg${IMV}'}else{this.outerHTML=bottle('${COL[p.id]}')}">`;
 const byId=id=>P.find(p=>p.id===id);
 const nameOf=id=>NEEDS.find(n=>n[0]===id)[2];
 
@@ -215,7 +215,7 @@ function about(){app.innerHTML=`<div style="text-align:center;margin-top:6px"><i
 function route(){let hs=location.hash.replace(/^#\/?/,"");if(location.hash===""&&/^\/san-pham(\/|$)/.test(location.pathname))hs="sp";else if(/^\/san-pham(\/|$)/.test(location.pathname)&&location.hash!==""&&history.replaceState)history.replaceState(null,"","/"+location.hash);const pp=POLP[location.pathname.replace(/\/+$/,"")];if(pp){if(location.hash==="")hs="cs/"+pp;else if(history.replaceState)history.replaceState(null,"","/"+location.hash)}document.title=T0;{const md=document.querySelector('meta[name="description"]');if(md)md.content=D0}const h=hs.split("/"),r=h[0]||"home";
  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.r===(r==="home"||r===""?"home":r==="hinh"?"sp":r)));
  ({home,sp:()=>h[1]?detail(h[1],h[2]):list(),hinh:gallery,cs:()=>policy(h[1]),cn:guide,ve:about}[r]||home)();scrollTo(0,0)}
-const gimg=(p,l)=>`<span class="gi"><img src="/images/${p.id}-${l.id}.jpg" alt="${esc(l.name(p))} MINHTUBIO" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='/images/${p.id}.jpg'}else{var q=this.parentNode;q.classList.add('nb');q.innerHTML=bottle('${COL[p.id]}')}"></span>`;
+const gimg=(p,l)=>`<span class="gi"><img src="/images/${p.id}-${l.id}.jpg${IMV}" alt="${esc(l.name(p))} MINHTUBIO" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='/images/${p.id}.jpg${IMV}'}else{var q=this.parentNode;q.classList.add('nb');q.innerHTML=bottle('${COL[p.id]}')}"></span>`;
 function closeLb(){const d=document.getElementById("lb");if(d)d.classList.remove("on");document.body.classList.remove("lbo")}
 function openLb(a){let d=document.getElementById("lb");if(!d){d=document.createElement("div");d.id="lb";d.innerHTML='<div class="lbx"><button id="lbc" aria-label="Đóng">✕</button><div id="lbi"></div><b id="lbt"></b><a id="lbg" class="btn" href="#">Xem chi tiết sản phẩm</a></div>';document.body.appendChild(d);d.onclick=e=>{if(e.target===d||e.target.id==="lbc"||e.target.id==="lbg")closeLb()};addEventListener("keydown",e=>{if(e.key==="Escape")closeLb()})}
  const im=a.querySelector("img");document.getElementById("lbi").innerHTML=im?`<img src="${im.currentSrc||im.src}" alt="">`:a.querySelector(".gi").innerHTML;
@@ -223,6 +223,7 @@ function openLb(a){let d=document.getElementById("lb");if(!d){d=document.createE
 function gallery(){let h='<div class="sec"><h2>Danh mục hình ảnh sản phẩm</h2><p class="sub">Hình ảnh các sản phẩm MINHTUBIO. Bấm vào hình để xem lớn hơn.</p></div>';
  LINES.forEach(l=>{h+=`<h3 style="margin:20px 0 0">${l.t}</h3><div class="gal">`+l.items.map(byId).map(p=>`<a class="gt" href="#/sp/${l.id}/${p.id}" data-t="${esc(l.name(p))}">${gimg(p,l)}<b>${esc(l.name(p))}</b></a>`).join("")+"</div>"});
  app.innerHTML=h+`${footH()}`;app.querySelectorAll(".gt").forEach(a=>a.onclick=e=>{e.preventDefault();openLb(a)})}
+const IMV="?v=20261223";
 const PC={doi:7,hoan:"3–5 ngày làm việc",bao:"48 giờ",s1:"1–2 ngày",s2:"2–5 ngày"};
 const POLN=[["bao-mat","chinh-sach-bao-mat","Chính sách bảo mật"],["doi-tra","chinh-sach-doi-tra","Chính sách đổi trả"],["giao-hang","chinh-sach-giao-hang","Chính sách giao hàng"],["bao-hanh","chinh-sach-bao-hanh","Chính sách bảo hành"],["thanh-toan","chinh-sach-thanh-toan","Chính sách thanh toán"],["quy-dinh","quy-dinh-chung","Quy định chung"],["mua-hang","huong-dan-mua-hang","Hướng dẫn mua hàng"]];
 const POLP={};POLN.forEach(x=>POLP["/"+x[1]]=x[0]);
