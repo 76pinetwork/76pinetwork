@@ -112,6 +112,10 @@ body.lbo{overflow:hidden}
 .pg h3{font-size:16px;margin:18px 0 6px;color:var(--sage)}.pg h3:first-child{margin-top:0}.pg p{margin:0;font-size:15px;line-height:1.65}
 .pg ul{margin:0;padding-left:18px}.pg li{margin-bottom:6px;font-size:15px;line-height:1.6}
 .cp{font-size:12px;color:var(--mute);margin:14px 0 6px;text-align:center}
+.dimg{max-width:420px;margin:8px auto 0}.dimg .gi{width:100%}.dimg .gi svg{width:96px;height:144px}
+.pn{display:flex;gap:10px;margin:20px 0 6px}.pn a{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:10px 12px;border-radius:14px;text-decoration:none;line-height:1.3}
+.pn small{font-size:12px;opacity:.85}.pn span{font:600 14px 'Be Vietnam Pro',system-ui,sans-serif}
+.pn .pv{background:#fff;border:2px solid var(--sage);color:var(--sage)}.pn .nx{background:var(--sage);color:#fff;text-align:right}
 </style></head>
 <body>
 <header class="top"><a class="lg" href="#/"><img src="/images/logo-header.png" alt="MINHTUBIO – Hương Sả Miền Ấn Trà, tinh dầu nguyên chất" width="66" height="38"></a><div class="tg"><strong>TINH DẦU THIÊN NHIÊN MINHTUBIO</strong><p class="sl">Hương Sả Miền Ấn Trà</p><p class="sl2">Quà tặng vô giá từ thiên nhiên</p></div></header>
@@ -174,7 +178,7 @@ function search(q){const t=norm(q);if(!t)return[];const hit=new Set();Object.key
  return P.filter(p=>norm(p.n+" "+p.kw).includes(t)||p.needs.some(n=>hit.has(n)))}
 function home(){app.innerHTML=`<section class="hero"><h1>MINHTUBIO</h1><p>Cam kết 100% tinh dầu thiên nhiên nguyên chất, không hương liệu tổng hợp.</p><a class="btn" href="#/sp">Khám phá bộ sưu tập</a></section>
 <div class="hot"><b>HOTLINE/ZALO</b><br>${CFG.phones.map(x=>`<a href="tel:${x.n}">${x.s}</a>`).join(" - ")}</div>
-<div style="margin:2px 0 6px"><a class="gl" href="#/hinh">📷 Xem danh mục hình ảnh sản phẩm</a></div>
+<div style="margin:2px 0 6px"><a class="gl" href="#/sp">📷 Xem sản phẩm</a></div>
 <div class="sec"><h2>Bạn đang tìm gì?</h2><input id="q" type="search" placeholder="Tìm tên tinh dầu hoặc nhu cầu…" aria-label="Tìm kiếm"><div id="res"></div></div>
 <div class="sec"><h2>Chọn nhanh theo nhu cầu</h2><div class="needs">${NEEDS.map(n=>`<button class="need" data-n="${n[0]}"><i>${n[1]}</i>${n[2]}</button>`).join("")}</div></div>
 <div class="sec"><h2>Gợi ý mùi hương MINHTUBIO</h2><p class="sub">Trả lời 3 câu hỏi nhanh để chọn sản phẩm phù hợp.</p><div id="quiz" class="box"></div></div><div class="sec"><h2>Hương Sả Miền Ấn Trà – tinh dầu nguyên chất MINHTUBIO</h2><p class="sub">MINHTUBIO mang đến hương sả miền Ấn Trà và hương thơm miền Ấn Trà trong từng giọt tinh dầu. Mỗi sản phẩm là tinh dầu miền Ấn Trà được chắt lọc theo hướng giữ trọn nguyên bản, là tinh dầu nguyên chất miền Ấn Trà không hương liệu tổng hợp, để mùi hương dễ chịu cho căn nhà, góc làm việc và chiếc xe của bạn.</p></div>
@@ -187,22 +191,25 @@ function quiz(){const el=$("#quiz"),st=Q.length,steps=[["Bạn dùng ở không 
  const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
  const sc=shuf(P.filter(p=>p.id!=="lausan"&&p.id!=="sa")).map(p=>({p,s:(p.sp.includes(Q[0])?1:0)+(p.needs.includes(Q[1])?3:0)+(p.g===Q[2]?2:0)})).sort((a,b)=>b.s-a.s),picks=shuf(sc.slice(0,4)).slice(0,2).map(x=>x.p),res=shuf([...picks,byId("sa")]);
  el.innerHTML=`<div class="bar"><i style="width:100%"></i></div><b class="ok" style="display:block">Gợi ý hương thơm dành cho bạn</b>${res.map(x=>card(x)).join("")}<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn line" id="more">Gợi ý khác</button><button class="btn line" id="again">Làm lại</button></div>`;$("#more").onclick=()=>quiz();$("#again").onclick=()=>{Q=[];quiz()}}
-function list(){let h=`<div class="sec" style="margin-top:4px"><h2>Sản phẩm MINHTUBIO</h2></div><a class="gl" href="#/hinh">📷 Xem danh mục hình ảnh</a>`,FL=`<p class="sub fh">Dòng sản phẩm</p><div class="chips f" id="fl"><button data-l="" class="${F.line?"":"on"}">Tất cả</button>${LINES.map(l=>`<button data-l="${l.id}" class="${F.line===l.id?"on":""}">${l.t}</button>`).join("")}</div>
+function list(){let h=`<div class="sec" style="margin-top:4px"><h2>Sản phẩm MINHTUBIO</h2></div><p class="sub">Chọn một sản phẩm để xem chi tiết.</p>`,FL=`<p class="sub fh">Dòng sản phẩm</p><div class="chips f" id="fl"><button data-l="" class="${F.line?"":"on"}">Tất cả</button>${LINES.map(l=>`<button data-l="${l.id}" class="${F.line===l.id?"on":""}">${l.t}</button>`).join("")}</div>
 <p class="sub fh">Nhóm hương</p><div class="chips f" id="fg"><button data-g="" class="${F.g?"":"on"}">Tất cả</button>${GROUPS.map(g=>`<button data-g="${g}" class="${F.g===g?"on":""}">${g}</button>`).join("")}</div>
 <p class="sub fh">Nhu cầu</p><div class="chips f" id="fn"><button data-n="" class="${F.need?"":"on"}">Tất cả</button>${NEEDS.map(n=>`<button data-n="${n[0]}" class="${F.need===n[0]?"on":""}">${n[2]}</button>`).join("")}</div>`,k=0;
- LINES.filter(l=>!F.line||l.id===F.line).forEach(l=>{const its=l.items.map(byId).filter(p=>p.id==="lausan"?(!F.g&&!F.need):(!F.g||p.g===F.g)&&(!F.need||p.needs.includes(F.need)));if(its.length){k++;h+=`<h3 style="margin:22px 0 0">${l.t}</h3>`+its.map(p=>card(p,l)).join("")}});
+ LINES.filter(l=>!F.line||l.id===F.line).forEach(l=>{const its=l.items.map(byId).filter(p=>p.id==="lausan"?(!F.g&&!F.need):(!F.g||p.g===F.g)&&(!F.need||p.needs.includes(F.need)));if(its.length){k++;h+=`<h3 style="margin:22px 0 0">${l.t}</h3>`+`<div class="gal">${its.map(p=>`<a class="gt" href="#/sp/${l.id}/${p.id}">${gimg(p,l)}<b>${esc(l.name(p))}</b></a>`).join("")}</div>`}});
  app.innerHTML=h+(k?"":'<p class="sub">Chưa có sản phẩm phù hợp bộ lọc này.</p>')+`<div class="sec" style="margin-top:26px"><h2>Lọc sản phẩm</h2></div>`+FL+`${footH()}`;
  app.querySelectorAll(".chips.f").forEach(r=>{const o=r.querySelector(".on");if(o)r.scrollLeft=Math.max(0,o.offsetLeft-12)});
  $("#fl").onclick=e=>{if(e.target.dataset.l!==undefined){F.line=e.target.dataset.l;list();scrollTo(0,0)}};$("#fg").onclick=e=>{if(e.target.dataset.g!==undefined){F.g=e.target.dataset.g;list();scrollTo(0,0)}};$("#fn").onclick=e=>{if(e.target.dataset.n!==undefined){F.need=e.target.dataset.n;list();scrollTo(0,0)}}}
+const seqAll=f=>{const o=[];LINES.filter(l=>!f.line||l.id===f.line).forEach(l=>l.items.map(byId).filter(p=>p.id==="lausan"?(!f.g&&!f.need):(!f.g||p.g===f.g)&&(!f.need||p.needs.includes(f.need))).forEach(p=>o.push([l,p])));return o};
+const pnav=(l,p)=>{let q=seqAll(F),i=q.findIndex(x=>x[0].id===l.id&&x[1].id===p.id);if(i<0){q=seqAll({});i=q.findIndex(x=>x[0].id===l.id&&x[1].id===p.id)}const pv=q[i-1],nx=q[i+1];
+ return `<div class="pn">${pv?`<a class="pv" href="#/sp/${pv[0].id}/${pv[1].id}"><small>← Sản phẩm trước</small><span>${esc(pv[0].name(pv[1]))}</span></a>`:""}${nx?`<a class="nx" href="#/sp/${nx[0].id}/${nx[1].id}"><small>Sản phẩm kế tiếp →</small><span>${esc(nx[0].name(nx[1]))}</span></a>`:`<a class="nx" href="#/sp"><small>Bạn đã xem hết</small><span>Về danh sách sản phẩm</span></a>`}</div>`};
 function detail(a,b){let l=LINES.find(x=>x.id===a),id=b;if(!l){l=LINES[0];id=a}const p=byId(id);if(!p||!l.items.includes(id)){location.hash="#/sp";return}
- const head=`<a class="back" href="#/sp">← Danh sách sản phẩm</a><div style="display:flex;gap:14px;align-items:center">${pic(p,'style="width:96px;height:128px;flex:none"',l)}<div><h1 style="font-size:24px">${esc(l.name(p))} MINHTUBIO</h1>${l.sizes?`<small>${l.sizes}</small>`:""}</div></div>`,
+ const head=`<a class="back" href="#/sp">← Danh sách sản phẩm</a><div class="dimg">${gimg(p,l)}</div><h1 style="font-size:24px;margin:12px 0 4px">${esc(l.name(p))} MINHTUBIO</h1>${l.sizes?`<small>${l.sizes}</small>`:""}`,
  cta="";
- if(p.id==="lausan"){app.innerHTML=head+`<div class="box"><p style="margin:0">${esc(p.d0)}</p></div>`+cta+'<p class="cp">© MINHTUBIO · Hương Sả Miền Ấn Trà</p>';return}
+ if(p.id==="lausan"){app.innerHTML=head+`<div class="box"><p style="margin:0">${esc(p.d0)}</p></div>`+cta+pnav(l,p)+'<p class="cp">© MINHTUBIO · Hương Sả Miền Ấn Trà</p>';return}
  const info=`<div class="box"><dl><dt>Tên khoa học</dt><dd><i>${esc(p.sci)}</i></dd><dt>Bộ phận chiết xuất</dt><dd>${esc(p.part)}</dd><dt>Phương pháp</dt><dd>${esc(p.met)}</dd><dt>Đặc trưng tầng hương</dt><dd>${esc(p.note)}</dd><dt>Công dụng nổi bật</dt><dd>${p.uses.map(esc).join("; ")}</dd></dl></div>`;
  let use;
  if(l.id==="nc"){const L=["Khuếch tán / xông đèn","Xoa bóp (pha loãng)","Ngâm chân","Treo xe"];use=`<div class="box"><h3>Hướng dẫn sử dụng</h3><dl>${L.map((x,i)=>`<dt>${x}</dt><dd>${esc(p.d[i])}</dd>`).join("")}</dl></div>`}
  else use=`<div class="box"><h3>Hướng dẫn sử dụng</h3><p style="margin:6px 0 0">${l.id==="xt"?"Xịt nhẹ vào không gian cần làm thơm hoặc khử mùi. Không xịt vào mắt, vào người hoặc thú cưng.":"Treo ở nơi thoáng trong xe, tránh ánh nắng trực tiếp và không che tầm nhìn khi lái."} Để xa tầm tay trẻ em.</p></div>`;
- app.innerHTML=head+info+use+`<p class="cp">© MINHTUBIO · Hương Sả Miền Ấn Trà</p>`+cta}
+ app.innerHTML=head+info+use+cta+pnav(l,p)+`<p class="cp">© MINHTUBIO · Hương Sả Miền Ấn Trà</p>`}
 function guide(){app.innerHTML=`<div class="sec" style="margin-top:4px"><h2>Phân biệt tinh dầu thiên nhiên và hương liệu hóa học</h2></div>
 <div class="box"><ul class="l"><li>Xem nhãn: tinh dầu thật ghi tên khoa học, ghi “100% tinh dầu”, không có chữ “hương liệu” hay “fragrance”.</li><li>Tinh dầu thật đậm đặc, bay hơi dần; hương đổi theo thời gian (đầu, giữa, đáy), còn hương liệu thường thơm nồng và đơn điệu.</li><li>Tinh dầu không tan trong nước, nổi thành váng dầu.</li><li>Nên chọn chai thủy tinh sẫm màu, bảo quản nơi khô mát, tránh nắng.</li><li>Giá quá rẻ so với nguyên liệu là dấu hiệu cần cân nhắc.</li></ul><p class="sub">Đây là mẹo tham khảo, không thay thế kiểm nghiệm.</p></div>
 <div class="sec"><h2>Mẹo sử dụng tinh dầu</h2><p class="sub">Bấm vào từng mục để xem.</p></div>${TIPS.map((t,k)=>`<details${k===0?" open":""}><summary>${t[0]}</summary><ul>${t[1].map(x=>`<li>${x}</li>`).join("")}</ul></details>`).join("")}<div class="sec"><h2>Công thức phối hương tại nhà</h2><p class="sub">Các công thức tính cho máy khuếch tán 100 ml nước, trừ khi ghi khác.</p></div><div class="box"><h3>Nguyên tắc phối hương</h3><ul class="l">${MIX.map(x=>`<li>${x}</li>`).join("")}</ul></div>${COMBOS.map((g,k)=>`<details${k===0?" open":""}><summary>${g[0]}</summary><ul>${g[1].map(c=>`<li><b>${c[0]}:</b> ${c[1]}</li>`).join("")}</ul></details>`).join("")}${footH()}`}
@@ -213,15 +220,8 @@ function about(){app.innerHTML=`<div style="text-align:center;margin-top:6px"><i
 ${footH()}`;}
 function route(){let hs=location.hash.replace(/^#\/?/,"");if(location.hash===""&&/^\/san-pham(\/|$)/.test(location.pathname))hs="sp";else if(/^\/san-pham(\/|$)/.test(location.pathname)&&location.hash!==""&&history.replaceState)history.replaceState(null,"","/"+location.hash);document.title=T0;{const md=document.querySelector('meta[name="description"]');if(md)md.content=D0}const h=hs.split("/"),r=h[0]||"home";
  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.r===(r==="home"||r===""?"home":r==="hinh"?"sp":r)));
- ({home,sp:()=>h[1]?detail(h[1],h[2]):list(),hinh:gallery,cn:guide,ve:about}[r]||home)();scrollTo(0,0)}
+ ({home,sp:()=>h[1]?detail(h[1],h[2]):list(),hinh:list,cn:guide,ve:about}[r]||home)();scrollTo(0,0)}
 const gimg=(p,l)=>`<span class="gi"><img src="/images/${p.id}-${l.id}.jpg${IMV}" alt="${esc(l.name(p))} MINHTUBIO" loading="lazy" onerror="if(!this.dataset.f&&${GEN(l)}){this.dataset.f=1;this.src='/images/${p.id}.jpg${IMV}'}else{var q=this.parentNode;q.classList.add('nb');q.innerHTML=bottle('${COL[p.id]}')}"></span>`;
-function closeLb(){const d=document.getElementById("lb");if(d)d.classList.remove("on");document.body.classList.remove("lbo")}
-function openLb(a){let d=document.getElementById("lb");if(!d){d=document.createElement("div");d.id="lb";d.innerHTML='<div class="lbx"><button id="lbc" aria-label="Đóng">✕</button><div id="lbi"></div><b id="lbt"></b><a id="lbg" class="btn" href="#">Xem chi tiết sản phẩm</a></div>';document.body.appendChild(d);d.onclick=e=>{if(e.target===d||e.target.id==="lbc"||e.target.id==="lbg")closeLb()};addEventListener("keydown",e=>{if(e.key==="Escape")closeLb()})}
- const im=a.querySelector("img");document.getElementById("lbi").innerHTML=im?`<img src="${im.currentSrc||im.src}" alt="">`:a.querySelector(".gi").innerHTML;
- document.getElementById("lbt").textContent=a.dataset.t;document.getElementById("lbg").setAttribute("href",a.getAttribute("href"));d.classList.add("on");document.body.classList.add("lbo")}
-function gallery(){let h='<div class="sec"><h2>Danh mục hình ảnh sản phẩm</h2><p class="sub">Hình ảnh các sản phẩm MINHTUBIO. Bấm vào hình để xem lớn hơn.</p></div>';
- LINES.forEach(l=>{h+=`<h3 style="margin:20px 0 0">${l.t}</h3><div class="gal">`+l.items.map(byId).map(p=>`<a class="gt" href="#/sp/${l.id}/${p.id}" data-t="${esc(l.name(p))}">${gimg(p,l)}<b>${esc(l.name(p))}</b></a>`).join("")+"</div>"});
- app.innerHTML=h+`${footH()}`;app.querySelectorAll(".gt").forEach(a=>a.onclick=e=>{e.preventDefault();openLb(a)})}
 const IMV="?v=20261223c";
 const GEN=l=>(!l||l.id==="nc"||l.id==="ls")?1:0;
 const T0=document.title,D0=(document.querySelector('meta[name="description"]')||{}).content||"";
