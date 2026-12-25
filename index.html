@@ -203,7 +203,7 @@ function search(q){const t=norm(q);if(!t)return[];const hit=new Set();Object.key
  return P.filter(p=>norm(p.n+" "+p.kw).includes(t)||p.needs.some(n=>hit.has(n)))}
 function home(){app.innerHTML=`<section class="hero"><h1>MINHTUBIO</h1><p>Cam kết 100% tinh dầu thiên nhiên nguyên chất, không hương liệu tổng hợp.</p><a class="btn" href="#/sp">Khám phá bộ sưu tập</a></section>
 <div class="hot"><b>HOTLINE/ZALO</b><br>${CFG.phones.map(x=>`<a href="tel:${x.n}">${x.s}</a>`).join(" - ")}</div>
-<div style="margin:2px 0 6px"><a class="gl" href="/san-pham">📷 Xem sản phẩm</a> <a class="gl" style="background:var(--sage)" href="#/dl">📚 Tinh dầu học</a></div>
+<div style="margin:2px 0 6px"><a class="gl" href="/san-pham">📷 Xem sản phẩm</a></div>
 <div class="sec"><h2>Bạn đang tìm gì?</h2><input id="q" type="search" placeholder="Tìm tên tinh dầu hoặc nhu cầu…" aria-label="Tìm kiếm"><div id="res"></div></div>
 <div class="sec"><h2>Chọn nhanh theo nhu cầu</h2><div class="needs">${NEEDS.map(n=>`<button class="need" data-n="${n[0]}"><i>${n[1]}</i>${n[2]}</button>`).join("")}</div></div>
 <div class="sec"><h2>Gợi ý mùi hương MINHTUBIO</h2><p class="sub">Trả lời 3 câu hỏi nhanh để chọn sản phẩm phù hợp.</p><div id="quiz" class="box"></div></div><div class="sec"><h2>Hương Sả Miền Ấn Trà – tinh dầu nguyên chất MINHTUBIO</h2><p class="sub">MINHTUBIO mang đến hương sả miền Ấn Trà và hương thơm miền Ấn Trà trong từng giọt tinh dầu. Mỗi sản phẩm là tinh dầu miền Ấn Trà được chắt lọc theo hướng giữ trọn nguyên bản, là tinh dầu nguyên chất miền Ấn Trà không hương liệu tổng hợp, để mùi hương dễ chịu cho căn nhà, góc làm việc và chiếc xe của bạn.</p></div>
@@ -351,7 +351,6 @@ function duocLieu(){
         <thead><tr><th>Tên dược liệu</th><th>Bộ phận & Hàm lượng</th><th>Thành phần chính</th><th>Ghi chú</th></tr></thead>
         <tbody id="dlTbody"></tbody>
       </table></div>
-      <div class="warn"><b>Đính chính khoa học về lá Sở (<i>Camellia sasanqua</i>):</b> Theo Tạp chí Dược học (1994), lá sở hầu như không chứa tinh dầu (chỉ 0,0026%) và không chứa eugenol, trái với một số tài liệu cũ ghi là 0,4–1% giàu eugenol.</div>
       <p class="sub" style="margin-top:8px">Nguồn tổng hợp: Dược Liệu Học – Tinh Dầu</p>
     </div>
   </details>
