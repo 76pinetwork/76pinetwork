@@ -117,7 +117,7 @@ details{background:#fff;border:1px solid var(--line);border-radius:16px;margin-t
 <a href="/" data-r="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Trang chủ</a>
 <a href="/san-pham" data-r="sp"><svg viewBox="0 0 24 24"><path d="M10 2h4v3h-4zM8 5h8l1 4v11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9z"/></svg>Sản phẩm</a>
 <a href="#/cn" data-r="cn"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/></svg>Cẩm nang</a>
-<a href="#/dl" data-r="dl"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Dược liệu</a>
+<a href="#/dl" data-r="dl"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Tinh dầu học</a>
 <a href="/ve-minhtubio-quang-ngai" data-r="ve"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></svg>Về chúng tôi</a>
 </nav>
 <script>
@@ -185,7 +185,10 @@ const DL_PLANTS = [
   ["Men rượu","Mosla chinensis","Phần trên mặt đất (0,51%)","Thymol (68,3–70%)","Thu hái tại Lục Ngạn (Bắc Giang)."],
   ["Vương tùng","Murraya sp.","Lá (5,52%)","Menthon & isomenthon (93,78–99,49%)","Họ Cam (Rutaceae)."],
   ["Húng quế","Ocimum basilicum","Phần trên mặt đất (0,4–0,8%)","Methyl chavicol (89–90%)","Basil oil dùng trong thực phẩm & nước hoa."],
-  ["Trà tiên (É trắng)","O. basilicum var. pilosum","Cành mang lá (0,97–2,06%)","Citral (67,82% – trên 80%); thể biến dị: linalol (78,9%)","Hương liệu giàu citral và linalol."]
+  ["Trà tiên (É trắng)","O. basilicum var. pilosum","Cành mang lá (0,97–2,06%)","Citral (67,82% – trên 80%); thể biến dị: linalol (78,9%)","Hương liệu giàu citral và linalol."],
+  ["Sả (Sả Java)","Cymbopogon winterianus","Lá & gốc thân (0,5–1,2%)","Citronelal, geraniol, citronellol","Thường dùng khử mùi, đuổi côn trùng."],
+  ["Sả chanh","Cymbopogon citratus","Thân giả & lá (0,3–0,8%)","Citral (geranial + neral), myrcene","Hương chanh tươi, dùng trong ẩm thực & xông hương."],
+  ["Tỏi","Allium sativum","Tép tỏi (0,1–0,3% khi nghiền)","Allicin (chuyển hóa), diallyl disulfide/trisulfide","Nhóm hợp chất lưu huỳnh, dễ biến đổi theo nhiệt."]
 ];
 
 const $=s=>document.querySelector(s),app=$("#app"),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -200,7 +203,7 @@ function search(q){const t=norm(q);if(!t)return[];const hit=new Set();Object.key
  return P.filter(p=>norm(p.n+" "+p.kw).includes(t)||p.needs.some(n=>hit.has(n)))}
 function home(){app.innerHTML=`<section class="hero"><h1>MINHTUBIO</h1><p>Cam kết 100% tinh dầu thiên nhiên nguyên chất, không hương liệu tổng hợp.</p><a class="btn" href="#/sp">Khám phá bộ sưu tập</a></section>
 <div class="hot"><b>HOTLINE/ZALO</b><br>${CFG.phones.map(x=>`<a href="tel:${x.n}">${x.s}</a>`).join(" - ")}</div>
-<div style="margin:2px 0 6px"><a class="gl" href="/san-pham">📷 Xem sản phẩm</a> <a class="gl" style="background:var(--sage)" href="#/dl">📚 Kiến thức dược liệu</a></div>
+<div style="margin:2px 0 6px"><a class="gl" href="/san-pham">📷 Xem sản phẩm</a> <a class="gl" style="background:var(--sage)" href="#/dl">📚 Tinh dầu học</a></div>
 <div class="sec"><h2>Bạn đang tìm gì?</h2><input id="q" type="search" placeholder="Tìm tên tinh dầu hoặc nhu cầu…" aria-label="Tìm kiếm"><div id="res"></div></div>
 <div class="sec"><h2>Chọn nhanh theo nhu cầu</h2><div class="needs">${NEEDS.map(n=>`<button class="need" data-n="${n[0]}"><i>${n[1]}</i>${n[2]}</button>`).join("")}</div></div>
 <div class="sec"><h2>Gợi ý mùi hương MINHTUBIO</h2><p class="sub">Trả lời 3 câu hỏi nhanh để chọn sản phẩm phù hợp.</p><div id="quiz" class="box"></div></div><div class="sec"><h2>Hương Sả Miền Ấn Trà – tinh dầu nguyên chất MINHTUBIO</h2><p class="sub">MINHTUBIO mang đến hương sả miền Ấn Trà và hương thơm miền Ấn Trà trong từng giọt tinh dầu. Mỗi sản phẩm là tinh dầu miền Ấn Trà được chắt lọc theo hướng giữ trọn nguyên bản, là tinh dầu nguyên chất miền Ấn Trà không hương liệu tổng hợp, để mùi hương dễ chịu cho căn nhà, góc làm việc và chiếc xe của bạn.</p></div>
@@ -243,13 +246,13 @@ function guide(){app.innerHTML=`<div class="sec" style="margin-top:4px"><h2>Phâ
 
 /* Trang Kiến thức tổng hợp Dược liệu chứa tinh dầu */
 function duocLieu(){
-  document.title = "Kiến thức Dược liệu chứa tinh dầu | MINHTUBIO";
+  document.title = "Tinh dầu học – Tài liệu tham khảo | MINHTUBIO";
   const md = document.querySelector('meta[name="description"]');
-  if (md) md.content = "Tổng hợp kiến thức dược liệu học về tinh dầu: khái niệm, phân loại hóa học, tính chất lý hóa, phân bố, 4 phương pháp chiết tách và danh mục dược liệu Việt Nam.";
+  if (md) md.content = "Tài liệu tham khảo về tinh dầu thực vật: khái niệm, cấu tạo hóa học, tính chất lý – hóa, phân bố, 4 phương pháp chiết tách, kiểm nghiệm và danh mục tham khảo.";
   app.innerHTML = `
   <div class="sec" style="margin-top:4px">
-    <h2>Kiến Thức Dược Liệu Chứa Tinh Dầu</h2>
-    <p class="sub">Tổng hợp hệ thống, phân biệt cấu tạo – tính chất, so sánh 4 phương pháp chiết tách và danh mục dược liệu Việt Nam.</p>
+    <h2>Tinh dầu học</h2>
+    <p class="sub">Tài liệu tham khảo về tinh dầu thực vật: cấu tạo hóa học, bộ phận tiết, phương pháp chiết tách, kiểm nghiệm và biến thiên thành phần ghi nhận theo tài liệu.</p>
   </div>
 
   <details open>
@@ -260,8 +263,7 @@ function duocLieu(){
       <div class="d-card"><small>Phương pháp ướp / ngâm nóng</small><b>Pomade:</b> Chất béo thơm (mỡ lợn, dầu béo...) lấy từ các loại hoa bằng phương pháp chiết lạnh (ướp) hoặc chiết nóng.</div>
       <div class="d-card"><small>Tinh chế từ Concrete/Pomade</small><b>Absolute oil:</b> Hòa tan Concrete oil hoặc Pomade trong cồn nồng độ cao, để lạnh cho sáp đông đặc rồi lọc bỏ; phần còn lại đem cất thu hồi dung môi để thu sản phẩm tinh khiết, rất thơm.</div>
       <div class="d-card"><small>Thu hồi từ nước cất</small><b>Water absolute oil:</b> Chiết phần nước còn lại dạng nhũ dịch sau cất kéo hơi nước bằng dung môi rồi bốc hơi thu hồi.</div>
-      <div class="warn"><b>Phân biệt Rhodinol & Rhodinal:</b> <i>Rhodinol</i> là hỗn hợp các thành phần có nhóm chức <b>alcol</b>, còn <i>Rhodinal</i> là hỗn hợp các thành phần có nhóm chức <b>aldehyd</b> trong tinh dầu.</div>
-    </div>
+      </div>
   </details>
 
   <details>
@@ -331,18 +333,18 @@ function duocLieu(){
   </details>
 
   <details>
-    <summary>6. Kiểm nghiệm & Ứng dụng</summary>
+    <summary>6. Kiểm nghiệm & Ghi nhận tài liệu</summary>
     <div class="dl-body">
       <ul class="l">
         <li><b>Kiểm nghiệm:</b> Cảm quan, hằng số vật lý (tỷ trọng, chỉ số khúc xạ, góc quay cực), chỉ số hóa học (acid, ester, acetyl), định tính (TLC, GC). Định lượng bằng cất kéo hơi nước (thêm <i>xylen</i> nếu tinh dầu nặng hơn nước).</li>
-        <li><b>Làm thuốc:</b> Tiêu hóa/lợi mật (Gừng, Riềng, Tía tô), kháng khuẩn hô hấp (Bạch đàn, Bạc hà), diệt ký sinh trùng (tinh dầu giun, thymol, artemisinin), chống viêm (Tràm).</li>
+        <li><b>Ghi nhận trong tài liệu / Y học cổ truyền:</b> Tiêu hóa/lợi mật (Gừng, Riềng, Tía tô), kháng khuẩn hô hấp (Bạch đàn, Bạc hà), diệt ký sinh trùng (tinh dầu giun, thymol, artemisinin), chống viêm (Tràm).</li>
         <li><b>Thực phẩm & Mỹ phẩm:</b> Gia vị bảo quản (Quế, Hồi, Đinh hương), hương liệu bánh kẹo/nước hoa/xà phòng. <i>Lưu ý liều tối đa vì tinh dầu có thể gây độc.</i></li>
       </ul>
     </div>
   </details>
 
   <details open>
-    <summary>7. Danh mục dược liệu Việt Nam (21 loài)</summary>
+    <summary>7. Danh mục tham khảo (24 loài)</summary>
     <div class="dl-body">
       <input id="dlSearch" type="search" placeholder="Tìm tên cây, tên khoa học, hoạt chất (eugenol, cineol, safrol, linalol)...">
       <div class="tw"><table class="tbl">
@@ -350,7 +352,7 @@ function duocLieu(){
         <tbody id="dlTbody"></tbody>
       </table></div>
       <div class="warn"><b>Đính chính khoa học về lá Sở (<i>Camellia sasanqua</i>):</b> Theo Tạp chí Dược học (1994), lá sở hầu như không chứa tinh dầu (chỉ 0,0026%) và không chứa eugenol, trái với một số tài liệu cũ ghi là 0,4–1% giàu eugenol.</div>
-      <p class="sub" style="margin-top:8px">Nguồn tổng hợp: <a href="https://duoclieu.net/Duoc%20lieu%20chua%20tinh%20dau.html" target="_blank" rel="noopener" style="color:var(--sage);font-weight:600">Dược Liệu Học – Tinh Dầu (duoclieu.net)</a></p>
+      <p class="sub" style="margin-top:8px">Nguồn tổng hợp: Dược Liệu Học – Tinh Dầu</p>
     </div>
   </details>
   ${footH()}`;
