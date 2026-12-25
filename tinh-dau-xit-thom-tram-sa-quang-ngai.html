@@ -48,15 +48,14 @@ dl{margin:0}dt{font-weight:600;color:var(--sage);margin-top:10px}dd{margin:2px 0
 .opt{display:block;width:100%;text-align:left;margin-top:8px;border:2px solid var(--line);background:#fff;border-radius:14px;padding:13px 14px;font:500 16px "Be Vietnam Pro",sans-serif;color:var(--ink);cursor:pointer}
 .bar{height:6px;background:var(--line);border-radius:9px;margin:8px 0}.bar i{display:block;height:100%;background:var(--amber);border-radius:9px}
 .cta{display:flex;flex-direction:column;gap:10px;margin:20px 0}.cta .btn{text-align:center}
-#nav{position:fixed;left:0;right:0;bottom:0;z-index:9;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom)}
-
-#nav a{text-decoration:none;text-align:center;padding:8px 2px 7px;font-size:11.5px;color:var(--mute);line-height:1.25}
-#nav a.on{color:var(--sage);font-weight:600}#nav svg{display:block;margin:0 auto 2px;width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:9;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
+#nav a{text-decoration:none;text-align:center;padding:8px 2px 7px;font-size:11px;color:var(--mute);line-height:1.25}
+#nav a.on{color:var(--sage);font-weight:600}#nav svg{display:block;margin:0 auto 2px;width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .back{display:inline-block;margin-bottom:6px;color:var(--sage);font-weight:600;text-decoration:none}
 .foot{font-size:12.5px;color:var(--mute);margin:22px 0 6px}
 ol,ul.l{padding-left:20px;margin:6px 0}
 .ok{color:var(--sage);font-weight:600}
-details{background:#fff;border:1px solid var(--line);border-radius:16px;margin-top:10px;padding:0 16px}summary{cursor:pointer;padding:14px 0;font:700 17px Lora,serif;color:var(--sage);list-style-position:inside}details[open] summary{border-bottom:1px solid var(--line)}details ul{padding:8px 0 12px 20px;margin:0}details li{margin:6px 0}
+details{background:#fff;border:1px solid var(--line);border-radius:16px;margin-top:10px;padding:0 16px}summary{cursor:pointer;padding:14px 0;font:700 16px Lora,serif;color:var(--sage);list-style-position:inside}details[open] summary{border-bottom:1px solid var(--line)}details ul{padding:8px 0 12px 20px;margin:0}details li{margin:6px 0}
 .top{display:flex;align-items:center;gap:12px}.lg{display:block;background:#fff;border-radius:12px;padding:5px 9px;line-height:0;flex:none}.lg img{height:38px;width:auto}.top small{flex:1;line-height:1.35}
 .hot{margin-top:12px;background:#fff;border:1px solid var(--line);border-left:5px solid var(--amber);border-radius:14px;padding:10px 14px;font-size:15px}.hot a{font-weight:600;color:var(--sage)}
 .top small.tag{text-align:center;line-height:1.28;font-size:11px}.top small.tag strong{display:block;font-size:clamp(11.5px,3.3vw,13.5px);line-height:1.25;letter-spacing:0;white-space:nowrap;margin-bottom:1px}.hot{text-align:center}.hot a{white-space:nowrap}dd a{white-space:nowrap}
@@ -91,47 +90,39 @@ details{background:#fff;border:1px solid var(--line);border-radius:16px;margin-t
 .gi{display:flex;align-items:center;justify-content:center;aspect-ratio:3/4;border-radius:12px;background:#eef2ec;overflow:hidden}
 .gi img{width:100%;height:100%;object-fit:cover}.gi svg{width:64px;height:96px}
 .gt b{display:block;margin-top:8px;font-size:14px;line-height:1.3;color:var(--sage)}
-#lb{position:fixed;inset:0;z-index:60;background:rgba(20,28,22,.82);display:none;align-items:center;justify-content:center;padding:16px}#lb.on{display:flex}
-.lbx{background:#fff;border-radius:18px;padding:12px;max-width:420px;width:100%;position:relative;text-align:center}
-#lbi{height:min(62vh,520px);margin:0 auto;display:flex;align-items:center;justify-content:center;background:#eef2ec;border-radius:12px;overflow:hidden}
-#lbi img{width:100%;height:100%;object-fit:contain}#lbi svg{width:96px;height:144px}
-#lbc{position:absolute;top:-12px;right:-6px;width:38px;height:38px;border-radius:50%;border:0;background:#fff;font-size:18px;box-shadow:0 2px 8px rgba(0,0,0,.3)}
-#lbt{display:block;margin:10px 0 8px;color:var(--sage);font-size:16px}
-#lbg{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
-body.lbo{overflow:hidden}
-.safe{margin:22px 0 6px;background:#fff8ec;border:1px solid #f0dcc0;border-left:5px solid var(--amber);border-radius:14px;padding:10px 14px;font-size:13.5px;line-height:1.55;color:var(--ink)}
-.safe summary{cursor:pointer;list-style:none}.safe summary::-webkit-details-marker{display:none}
-.safe summary b{display:block;color:var(--sage);font-size:15px}
-.safe summary span{display:block;color:var(--mute);font-size:12.5px;margin-top:2px;line-height:1.45}
-.safe summary span::after{content:" — bấm để xem đầy đủ";color:var(--amber);font-weight:600}.safe[open] summary span::after{content:""}
-.safe ul{margin:10px 0 6px;padding-left:18px}.safe li{margin-bottom:7px}.safe li b{color:var(--ink)}
-.safe .sn{font-size:12px;color:var(--mute);margin:8px 0 0}
-.safe summary span{font-family:'Be Vietnam Pro',system-ui,sans-serif;font-weight:400}.safe summary b{font-family:'Lora',Georgia,serif}
-.safe2{margin:22px 0 6px;background:#fff8ec;border-left:5px solid var(--amber);border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.55;color:var(--mute)}.safe2 b{color:var(--sage)}
-.pol{margin:26px 0 0}.pol b{display:block;color:var(--sage);font:700 16px Lora,serif;margin-bottom:6px}
-.pl{display:flex;flex-wrap:wrap;gap:2px 16px}.pl a{color:var(--mute);font-size:13.5px;text-decoration:underline;text-underline-offset:3px;padding:6px 0}
-.pg h3{font-size:16px;margin:18px 0 6px;color:var(--sage)}.pg h3:first-child{margin-top:0}.pg p{margin:0;font-size:15px;line-height:1.65}
-.pg ul{margin:0;padding-left:18px}.pg li{margin-bottom:6px;font-size:15px;line-height:1.6}
 .cp{font-size:12px;color:var(--mute);margin:14px 0 6px;text-align:center}
 .dimg{max-width:420px;margin:8px auto 0}.dimg .gi{width:100%}.dimg .gi svg{width:96px;height:144px}
 .pn{display:flex;gap:10px;margin:20px 0 6px}.pn a{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:10px 12px;border-radius:14px;text-decoration:none;line-height:1.3}
 .pn small{font-size:12px;opacity:.85}.pn span{font:600 14px 'Be Vietnam Pro',system-ui,sans-serif}
 .pn .pv{background:#fff;border:2px solid var(--sage);color:var(--sage)}.pn .nx{background:var(--sage);color:#fff;text-align:right}
+/* CSS cho mục Kiến thức Dược liệu */
+.tw{overflow-x:auto;margin:10px 0;-webkit-overflow-scrolling:touch}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;min-width:480px}
+.tbl th,.tbl td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.tbl th{background:#eef2ec;color:var(--sage);font-weight:600}
+.d-card{background:#faf8f5;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14px}
+.d-card b{color:var(--sage)}
+.d-card small{display:block;color:var(--mute);font-size:12px;margin-bottom:2px}
+.ext-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.ext-tabs button{border:1.5px solid var(--sage);background:#fff;color:var(--sage);border-radius:99px;padding:6px 12px;font:500 13px "Be Vietnam Pro",sans-serif;cursor:pointer}
+.ext-tabs button.on{background:var(--sage);color:#fff}
+.ext-pane{background:#faf8f5;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px}
+.dl-body{padding:10px 0 14px;font-size:14.5px}
+.dl-body h4{margin:12px 0 4px;color:var(--sage);font-size:15px}
+.dl-body p{margin:6px 0}
 </style></head>
 <body>
 <header class="top"><a class="lg" href="/"><img src="/images/logo-header.png" alt="MINHTUBIO – Hương Sả Miền Ấn Trà, tinh dầu nguyên chất" width="66" height="38"></a><div class="tg"><strong>TINH DẦU THIÊN NHIÊN MINHTUBIO</strong><p class="sl">Hương Sả Miền Ấn Trà</p><p class="sl2">Quà tặng vô giá từ thiên nhiên</p></div></header>
-<main id="app"><div class="sec"><h1>Tinh dầu xịt thơm Tràm Sả MINHTUBIO</h1></div><p>Tinh dầu xịt thơm Tràm Sả MINHTUBIO: Khử mùi, làm thơm không gian; Xua đuổi côn trùng. Hương Sả Miền Ấn Trà – tinh dầu thiên nhiên nguyên chất tại Quảng Ngãi.</p><p>Tên khoa học: <i>Phối hương từ tràm và sả</i></p><p>Công dụng nổi bật: Khử mùi, làm thơm không gian; Xua đuổi côn trùng.</p><p><a href="/san-pham">Danh mục sản phẩm</a> · <a href="/tinh-dau-xit-thom-que-quang-ngai">Tinh dầu xịt thơm Quế</a> · <a href="/tinh-dau-treo-xe-sa-chanh-quang-ngai">Tinh dầu treo xe Sả Chanh</a></p></main>
+<main id="app"><div class="sec"><h1>Tinh dầu xịt thơm Tràm Sả MINHTUBIO</h1></div><p>Tinh dầu xịt thơm Tràm Sả MINHTUBIO: Khử mùi, làm thơm không gian; Xua đuổi côn trùng. Hương Sả Miền Ấn Trà – tinh dầu thiên nhiên nguyên chất tại Quảng Ngãi.</p><h2>Thành phần</h2><p>Chiết xuất từ lá tràm và lá sả, rượu 40 độ và một số thảo dược khác.</p><h2>Công dụng</h2><ul><li>Xịt đuổi muỗi và côn trùng.</li><li>Xịt phòng.</li><li>Xịt khử mùi cho tủ đồ, ô tô, giày dép,...</li><li>Xịt quần áo.</li></ul><h2>Hướng dẫn sử dụng</h2><ul><li>Lắc kỹ trước khi dùng.</li><li>Xịt vào không gian phòng khách, phòng ngủ, nhà vệ sinh, ô tô, quần áo,...</li></ul><p><a href="/san-pham">Danh mục sản phẩm</a></p></main>
 <nav id="nav" aria-label="Điều hướng chính">
 <a href="/" data-r="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Trang chủ</a>
 <a href="/san-pham" data-r="sp"><svg viewBox="0 0 24 24"><path d="M10 2h4v3h-4zM8 5h8l1 4v11a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9z"/></svg>Sản phẩm</a>
-<a href="#/cn" data-r="cn"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/></svg>Cẩm nang &amp; Phối hương</a>
-<a href="/ve-minhtubio-quang-ngai" data-r="ve"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></svg>Về MINHTUBIO</a>
+<a href="#/cn" data-r="cn"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/></svg>Cẩm nang</a>
+<a href="#/dl" data-r="dl"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Tinh dầu học</a>
+<a href="/ve-minhtubio-quang-ngai" data-r="ve"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></svg>Về chúng tôi</a>
 </nav>
 <script>
 const CFG={phones:[{n:"0833355576",s:"0833 355 576"},{n:"0911602345",s:"091 160 2345"}],facebook:"https://www.facebook.com/tinhdauminhtubio/",email:"minhtubiotech@gmail.com"};
-const PH=CFG.phones.map(x=>x.s).join(" - ");
-const socialHtml=()=>`<div class="soc"><a class="fb" href="${CFG.facebook}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8V6.5c0-.7.3-1 1-1h2V2h-3c-2.8 0-4 1.7-4 4v2H7v3.5h3V22h4v-10.5h2.8L17.3 8z"/></svg>Facebook</a><a class="zl" href="https://zalo.me/${CFG.phones[0].n}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.8 3 3 6.5 3 11c0 2.4 1.1 4.5 2.9 6L5 21l3.9-1.8c.9.2 2 .4 3.1.4 5.2 0 9-3.5 9-8S17.2 3 12 3z"/></svg>Zalo</a></div>`;
-const ctaHtml=()=>`<div class="cta2">${CFG.phones.map(x=>`<div class="cn"><b>${x.s}</b><span><a class="g" href="tel:${x.n}">Gọi</a><a class="z" href="https://zalo.me/${x.n}" target="_blank" rel="noopener">Zalo</a></span></div>`).join("")}</div>${CFG.facebook?`<div class="cta"><a class="btn alt" href="${CFG.facebook}" target="_blank" rel="noopener">Facebook</a></div>`:""}`;
 const NEEDS=[["ngu","🌙","Ngủ ngon & Thư giãn"],["muoi","🦟","Khử mùi & Đuổi côn trùng"],["am","🌿","Giữ ấm & Hô hấp"],["tinh","🚗","Tỉnh táo khi làm việc, lái xe"]];
 const NKW={ngu:"mat ngu|ngu ngon|thu gian|cang thang|stress|lo au",muoi:"duoi muoi|muoi|con trung|khu mui|kien|gian",am:"cam cum|nghet mui|so mui|giu am|ho hap|ho khan",tinh:"tinh tao|lam viec|lai xe|tap trung|sang khoai"};
 const GROUPS=["Thảo mộc","Cam chanh","Hoa cỏ","Gỗ ấm"];
@@ -165,13 +156,47 @@ const TIPS=[
 ["Dùng xịt thơm",["Lắc nhẹ chai trước khi xịt.","Xịt vào không gian ở khoảng cách khoảng 30 cm.","Không xịt vào mắt, vào người hoặc thú cưng.","Tránh xịt trực tiếp lên đồ da, gỗ sơn bóng, màn hình.","Với vải, thử một chỗ khuất trước khi xịt rộng."]],
 ["Dùng nước lau sàn nhà",["Làm theo hướng dẫn trên nhãn chai.","Thử ở góc khuất trước với sàn gỗ hoặc đá tự nhiên.","Lau xong mở cửa cho sàn khô thoáng.","Không trộn chung với các chất tẩy rửa khác.","Da nhạy cảm nên đeo găng khi lau."]],
 ["Bảo quản và an toàn",["Giữ tinh dầu trong chai thủy tinh sẫm màu, đậy kín, để nơi mát, tránh nắng.","Không để chai trong xe nóng.","Tinh dầu cam, chanh, bưởi dễ giảm chất lượng theo thời gian, nên dùng trong hạn ghi trên chai.","Không bôi tinh dầu nguyên chất lên da. Nếu dùng, pha loãng và thử một ít ở cổ tay, chờ 24 giờ.","Tinh dầu dễ bắt lửa, giữ xa bếp, nến và bóng đèn nóng.","Nếu dính vào mắt, rửa nhiều nước sạch. Nếu khó chịu hoặc uống nhầm, liên hệ cơ sở y tế.","Để xa tầm tay trẻ em và thú cưng."]]];
-const SAFE="Thông tin mang tính tham khảo theo kinh nghiệm sử dụng, không phải thuốc và không thay thế tư vấn của bác sĩ. Mẹ bầu, trẻ sơ sinh, người hen suyễn hoặc cơ địa nhạy cảm cần hỏi bác sĩ trước khi dùng. Không uống. Để xa tầm tay trẻ em.";
+
+/* Dữ liệu Kiến thức Dược liệu */
+const DL_EXT = [
+  {t:"1. Cất kéo hơi nước", b:"<h4>Phương pháp cất kéo hơi nước (Phổ biến nhất)</h4><p><b>Nguyên tắc:</b> Cất hỗn hợp 2 chất lỏng không trộn lẫn (nước & tinh dầu). Khi áp suất hơi bão hòa bằng áp suất khí quyển, hỗn hợp sôi và hơi nước kéo theo hơi tinh dầu.</p><b>4 bộ phận chính của thiết bị:</b><ol><li><b>Nồi cất:</b> Hình trụ (thép không gỉ, đồng, tôn mạ kẽm). Tỷ lệ D/H = 1 / (1,2–1,5). Dược liệu đặt trên tấm vỉ tránh chạm đáy.</li><li><b>Ống dẫn hơi (vòi voi):</b> Phải có độ dốc nghiêng về phía bộ phận ngưng tụ.</li><li><b>Bộ phận ngưng tụ:</b> Ống xoắn ruột gà, ống chùm (thông dụng nhất), hoặc hình đĩa.</li><li><b>Bộ phận phân lập (bình Florentin):</b> Tách tinh dầu dựa vào tỷ trọng (nhẹ nổi trên, nặng chìm dưới).</li></ol><p><i>Lưu ý:</i> Nồi cất 2 thân tiện tháo bã; bộ phận ngưng tụ kiểu đèn xếp cho tinh dầu kết tinh (long não, đại bi). Khống chế thời gian cất (tinh dầu giun chỉ 30 phút kẻo phân hủy), ly tâm loại nước triệt để.</p>"},
+  {t:"2. Chiết dung môi & CO₂ STH", b:"<h4>Chiết bằng dung môi dễ bay hơi & CO₂ siêu tới hạn</h4><p>Dùng cho hoa mỏng manh hoặc tinh dầu quý hiếm dễ biến đổi bởi nhiệt độ cao.</p><ul class='l'><li><b>Dung môi hữu cơ:</b> Ngâm chiết dược liệu rồi bốc hơi thu hồi dung môi được <i>Concrete oil</i> (chứa sáp). Tinh chế bằng cồn lạnh để loại sáp rồi cất thu được <i>Absolute oil</i> rất thơm.</li><li><b>CO₂ siêu tới hạn (STH):</b> Cho tinh dầu giữ trọn hương gốc tự nhiên, không tồn dư dung môi độc hại nhưng chi phí đầu tư thiết bị rất đắt đỏ.</li></ul>"},
+  {t:"3. Phương pháp ướp", b:"<h4>Phương pháp ướp (Chiết lạnh / Chiết nóng)</h4><p>Áp dụng cho các loại hoa tươi rất dễ mất mùi hoặc phân hủy bởi nhiệt (nhài, hồng, huệ...).</p><p>Rải hoa lên lớp chất béo sạch (mỡ lợn, dầu béo) để chất béo hấp thụ dần tinh dầu. Sau đó tách thu <i>Pomade</i> rồi hòa tan vào cồn nồng độ cao, lọc lạnh loại béo để thu <i>Absolute oil</i>.</p>"},
+  {t:"4. Phương pháp ép", b:"<h4>Phương pháp ép cơ học</h4><p>Chỉ áp dụng cho vỏ quả chi <i>Citrus</i> (Cam, Chanh, Bưởi, Quýt) do túi tiết nằm ngay lớp vỏ ngoài.</p><p>Dùng lực cơ học phá vỡ túi tiết để thu tinh dầu lẫn dịch ép chứa nhiều pectin, sau đó lọc hoặc ly tâm tách tinh dầu. Giữ nguyên mùi tươi nguyên bản của vỏ quả.</p>"}
+];
+
+const DL_PLANTS = [
+  ["Vông vang","Abelmoschus moschatus","Hạt (0,2–0,6%)","Farnesyl acetat, ambretolid (VN: 2,3-dihydrofarnesyl acetat 42,5–56,3%)","Tinh dầu hạt xạ (Ambrette Seed oil), nước hoa cao cấp."],
+  ["Nhân trần","Adenosma spp.","Phần trên mặt đất (0,38–0,5%)","A. bracteosum: carvacrol (34%); A. caeruleum: thymol & nerolidol; A. glutinosum: eugenol (72,6%)","Đa dạng chemotype tùy loài và vùng thu hái."],
+  ["Thổ hoắc hương","Agastache rugosa","Phần trên mặt đất","Methylchavicol (>90%)","Họ Hoa môi (Lamiaceae), mọc hoang."],
+  ["Chổi xuể","Baekea frutescens","Lá và cành (1,94–3,72%)","Cineol (<30%), tasmanon (Quảng Bình: 22,9–24,3%)","Dùng tương tự tinh dầu Tràm."],
+  ["Đại bi","Blumea balsamifera","Lá","Borneol & L-camphor (Hà Giang: 97% borneol; Đăk Mil: 70% camphor)","Chữa cảm cúm, đau bụng, ho lâu ngày."],
+  ["Vù hương (Xá xị)","Cinnamomum parthenoxylon","Gỗ (2,47–2,9%) & Lá (1,9–3,56%)","Gỗ: safrol (90–96,4%). Lá: linalol (91,4%) hoặc methyl eugenol (98%)","Bán tổng hợp heliotropin; mặt hàng nhà nước quản lý."],
+  ["Húng chanh","Coleus aromaticus","Lá (0,05–0,12% tươi)","Carvacrol (39,5%)","Gia vị, chữa ho; ít khai thác tinh dầu do hàm lượng thấp."],
+  ["Nghệ","Curcuma longa","Thân rễ (1,3–5,5%)","Turmeron (29,5%), ar-turmeron (24,7%), turmerol (20%) + nhựa dầu 35–45% curcumin","Gia vị, chất màu, chống oxy hóa, chữa bệnh da & tiêu hóa."],
+  ["Kinh giới núi","Elsholtzia blanda","Phần trên mặt đất","Đa dạng chủng: giàu linalol (>70%), cineol, α-naginaten hoặc dehydro elsholtzia keton","Chủng giàu linalol có giá trị khai thác cao."],
+  ["Chùa dù","Elsholtzia penduliflora","Phần trên mặt đất","Cineol (60–65,2%)","Nguồn khai thác cineol tiềm năng sau cây Tràm."],
+  ["Châu thụ","Gaultheria procumbens","Lá (0,7%)","Methyl salicylat (96,8–99%)","Wintergreen oil, hương liệu đồ uống & bánh kẹo."],
+  ["Thiên niên kiện","Homalomena aromatica","Thân rễ (0,8–1%)","Linalol (72,1%)","Họ Ráy (Araceae)."],
+  ["É lớn tròng","Hyptis suaveolens","Phần trên mặt đất","Eugenol (68,2% - Nghệ An) hoặc cineol + β-caryophylen","Thành phần biến đổi theo địa lý."],
+  ["Hồi núi","Illicium griffithii","Quả (1,5%), lá (3%), rễ","Safrol (70–77,5%) — hoàn toàn không chứa anethol","Lưu ý tránh nhầm lẫn/giả mạo với Đại hồi."],
+  ["Hồi nước","Limnophila rugosa","Phần trên mặt đất (3,27%)","Anethol (94,8–96,4%)","Mọc hoang ở Bắc Giang, Sa Pa."],
+  ["Màng tang","Litsea cubeba","Quả (>6%), lá","Quả: citral (65%). Lá (Ba Vì): chủng giàu linalol (>90%)","Nguồn citral & linalol quý."],
+  ["Tràm trà","Melaleuca alternifolia","Lá (1,8%)","Terpinen-4-ol","Gốc Úc, di thực trồng ở phía Nam."],
+  ["Men rượu","Mosla chinensis","Phần trên mặt đất (0,51%)","Thymol (68,3–70%)","Thu hái tại Lục Ngạn (Bắc Giang)."],
+  ["Vương tùng","Murraya sp.","Lá (5,52%)","Menthon & isomenthon (93,78–99,49%)","Họ Cam (Rutaceae)."],
+  ["Húng quế","Ocimum basilicum","Phần trên mặt đất (0,4–0,8%)","Methyl chavicol (89–90%)","Basil oil dùng trong thực phẩm & nước hoa."],
+  ["Trà tiên (É trắng)","O. basilicum var. pilosum","Cành mang lá (0,97–2,06%)","Citral (67,82% – trên 80%); thể biến dị: linalol (78,9%)","Hương liệu giàu citral và linalol."],
+  ["Sả (Sả Java)","Cymbopogon winterianus","Lá & gốc thân (0,5–1,2%)","Citronelal, geraniol, citronellol","Thường dùng khử mùi, đuổi côn trùng."],
+  ["Sả chanh","Cymbopogon citratus","Thân giả & lá (0,3–0,8%)","Citral (geranial + neral), myrcene","Hương chanh tươi, dùng trong ẩm thực & xông hương."],
+  ["Tỏi","Allium sativum","Tép tỏi (0,1–0,3% khi nghiền)","Allicin (chuyển hóa), diallyl disulfide/trisulfide","Nhóm hợp chất lưu huỳnh, dễ biến đổi theo nhiệt."]
+];
+
 const $=s=>document.querySelector(s),app=$("#app"),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").toLowerCase().trim();
 const bottle=c=>`<svg viewBox="0 0 64 96" aria-hidden="true"><rect x="24" y="2" width="16" height="14" rx="4" fill="#26302B"/><rect x="27" y="14" width="10" height="9" fill="#8a7a62"/><rect x="10" y="22" width="44" height="70" rx="12" fill="${c}"/><rect x="18" y="44" width="28" height="30" rx="5" fill="#fff" opacity=".9"/><path d="M32 50c-4 6-5 8-5 11a5 5 0 0 0 10 0c0-3-1-5-5-11z" fill="${c}"/></svg>`;
 const pic=(p,st,l)=>`<img class="pic" src="/images/${p.id}${l?"-"+l.id:""}.jpg${IMV}" alt="Tinh dầu ${esc(p.n)} MINHTUBIO" loading="lazy" ${st||""} onerror="if(!this.dataset.f&&${GEN(l)}){this.dataset.f=1;this.src='/images/${p.id}.jpg${IMV}'}else{this.outerHTML=bottle('${COL[p.id]}')}">`;
 const byId=id=>P.find(p=>p.id===id);
-const nameOf=id=>NEEDS.find(n=>n[0]===id)[2];
 
 let F={g:"",need:"",line:"",q:""},Q=[];
 const card=(p,l)=>{l=p.id==="lausan"?LINES[3]:(l||LINES[0]);return `<a class="card" href="#/sp/${l.id}/${p.id}">${pic(p,"",l)}<div><h3>${esc(l.name(p))}</h3>${l.sizes?`<small>${l.sizes}</small>`:""}<div class="chips">${p.uses.map(u=>`<span class="chip">${esc(u)}</span>`).join("")}</div></div></a>`};
@@ -209,9 +234,9 @@ const pnav=(l,p)=>{let q=seqAll(F),i=q.findIndex(x=>x[0].id===l.id&&x[1].id===p.
  return `<div class="pn">${pv?`<a class="pv" href="${purl(pv[0],pv[1])}"><small>← Sản phẩm trước</small><span>${esc(pv[0].name(pv[1]))}</span></a>`:""}${nx?`<a class="nx" href="${purl(nx[0],nx[1])}"><small>Sản phẩm kế tiếp →</small><span>${esc(nx[0].name(nx[1]))}</span></a>`:`<a class="nx" href="/san-pham"><small>Bạn đã xem hết</small><span>Về danh sách sản phẩm</span></a>`}</div>`};
 function detail(a,b){let l=LINES.find(x=>x.id===a),id=b;if(!l){l=LINES[0];id=a}const p=byId(id);if(!p||!l.items.includes(id)){location.hash="#/sp";return}
  document.title=pTitle(l,p);{const md=document.querySelector('meta[name="description"]');if(md)md.content=pDesc(l,p)}
- const head=`<a class="back" href="/san-pham">← Danh sách sản phẩm</a><div class="dimg">${gimg(p,l)}</div><h1 style="font-size:24px;margin:12px 0 4px">${esc(l.name(p))} MINHTUBIO</h1>${l.sizes?`<small>${l.sizes}</small>`:""}`,
- cta="";
+ const head=`<a class="back" href="/san-pham">← Danh sách sản phẩm</a><div class="dimg">${gimg(p,l)}</div><h1 style="font-size:24px;margin:12px 0 4px">${esc(l.name(p))} MINHTUBIO</h1>${l.sizes?`<small>${l.sizes}</small>`:""}`,cta="";
  if(p.id==="lausan"){app.innerHTML=head+`<div class="box"><p style="margin:0">${esc(p.d0)}</p><dl style="margin-top:10px"><dt>Màu sắc</dt><dd>${esc(p.color)}</dd><dt>Hương thơm</dt><dd>${esc(p.scent)}</dd></dl></div><div class="box"><h3>Thành phần</h3><ul class="l">${p.comp.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div class="box"><h3>Công dụng</h3><ul class="l">${p.ben.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div><div class="box"><h3>Hướng dẫn sử dụng</h3><ul class="l">${p.how.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`+cta+pnav(l,p)+'<p class="cp">© MINHTUBIO · Hương Sả Miền Ấn Trà</p>';return}
+if(l.id==="xt"){const PL={sa:"lá sả",xa:"lá xá xị",bac:"lá bạc hà",que:"lá quế",tramsa:"lá tràm và lá sả"};app.innerHTML=head+`<div class="box"><h3>Thành phần</h3><p style="margin:6px 0 0">Chiết xuất từ ${PL[p.id]||"lá "+p.n.toLowerCase()}, rượu 40 độ và một số thảo dược khác.</p></div><div class="box"><h3>Công dụng</h3><ul class="l"><li>Xịt đuổi muỗi và côn trùng.</li><li>Xịt phòng.</li><li>Xịt khử mùi cho tủ đồ, ô tô, giày dép,...</li><li>Xịt quần áo.</li></ul></div><div class="box"><h3>Hướng dẫn sử dụng</h3><ul class="l"><li>Lắc kỹ trước khi dùng.</li><li>Xịt vào không gian phòng khách, phòng ngủ, nhà vệ sinh, ô tô, quần áo,...</li></ul></div>`+cta+pnav(l,p)+'<p class="cp">© MINHTUBIO · Hương Sả Miền Ấn Trà</p>';return}
  const info=`<div class="box"><dl><dt>Tên khoa học</dt><dd><i>${esc(p.sci)}</i></dd><dt>Bộ phận chiết xuất</dt><dd>${esc(p.part)}</dd><dt>Phương pháp</dt><dd>${esc(p.met)}</dd><dt>Đặc trưng tầng hương</dt><dd>${esc(p.note)}</dd><dt>Công dụng nổi bật</dt><dd>${p.uses.map(esc).join("; ")}</dd></dl></div>`;
  let use;
  if(l.id==="nc"){const L=["Khuếch tán / xông đèn","Xoa bóp (pha loãng)","Ngâm chân","Treo xe"];use=`<div class="box"><h3>Hướng dẫn sử dụng</h3><dl>${L.map((x,i)=>`<dt>${x}</dt><dd>${esc(p.d[i])}</dd>`).join("")}</dl></div>`}
@@ -220,6 +245,137 @@ function detail(a,b){let l=LINES.find(x=>x.id===a),id=b;if(!l){l=LINES[0];id=a}c
 function guide(){app.innerHTML=`<div class="sec" style="margin-top:4px"><h2>Phân biệt tinh dầu thiên nhiên và hương liệu hóa học</h2></div>
 <div class="box"><ul class="l"><li>Xem nhãn: tinh dầu thật ghi tên khoa học, ghi “100% tinh dầu”, không có chữ “hương liệu” hay “fragrance”.</li><li>Tinh dầu thật đậm đặc, bay hơi dần; hương đổi theo thời gian (đầu, giữa, đáy), còn hương liệu thường thơm nồng và đơn điệu.</li><li>Tinh dầu không tan trong nước, nổi thành váng dầu.</li><li>Nên chọn chai thủy tinh sẫm màu, bảo quản nơi khô mát, tránh nắng.</li><li>Giá quá rẻ so với nguyên liệu là dấu hiệu cần cân nhắc.</li></ul><p class="sub">Đây là mẹo tham khảo, không thay thế kiểm nghiệm.</p></div>
 <div class="sec"><h2>Mẹo sử dụng tinh dầu</h2><p class="sub">Bấm vào từng mục để xem.</p></div>${TIPS.map((t,k)=>`<details${k===0?" open":""}><summary>${t[0]}</summary><ul>${t[1].map(x=>`<li>${x}</li>`).join("")}</ul></details>`).join("")}<div class="sec"><h2>Công thức phối hương tại nhà</h2><p class="sub">Các công thức tính cho máy khuếch tán 100 ml nước, trừ khi ghi khác.</p></div><div class="box"><h3>Nguyên tắc phối hương</h3><ul class="l">${MIX.map(x=>`<li>${x}</li>`).join("")}</ul></div>${COMBOS.map((g,k)=>`<details${k===0?" open":""}><summary>${g[0]}</summary><ul>${g[1].map(c=>`<li><b>${c[0]}:</b> ${c[1]}</li>`).join("")}</ul></details>`).join("")}${footH()}`}
+
+/* Trang Kiến thức tổng hợp Dược liệu chứa tinh dầu */
+function duocLieu(){
+  document.title = "Tinh dầu học – Tài liệu tham khảo | MINHTUBIO";
+  const md = document.querySelector('meta[name="description"]');
+  if (md) md.content = "Tài liệu tham khảo về tinh dầu thực vật: khái niệm, cấu tạo hóa học, tính chất lý – hóa, phân bố, 4 phương pháp chiết tách, kiểm nghiệm và danh mục tham khảo.";
+  app.innerHTML = `
+  <div class="sec" style="margin-top:4px">
+    <h2>Tinh dầu học</h2>
+    <p class="sub">Tài liệu tham khảo về tinh dầu thực vật: cấu tạo hóa học, bộ phận tiết, phương pháp chiết tách, kiểm nghiệm và biến thiên thành phần ghi nhận theo tài liệu.</p>
+  </div>
+
+  <details open>
+    <summary>1. Khái niệm & Phân biệt chế phẩm</summary>
+    <div class="dl-body">
+      <p><b>Tinh dầu</b> là hỗn hợp nhiều hợp chất thiên nhiên có mùi đặc trưng, <b>bay hơi ở nhiệt độ thường</b>, không để lại vết trên giấy, điều chế chủ yếu bằng phương pháp cất kéo hơi nước. Rất ít tan trong nước, tan tốt trong dầu béo và dung môi hữu cơ.</p>
+      <div class="d-card"><small>Chiết dung môi</small><b>Concrete oil:</b> Sản phẩm hương thơm thu được khi chiết thực vật bằng dung môi dễ bay hơi. Sau khi bốc hơi dung môi, phần còn lại thường chứa sáp và ở <i>thể đặc</i>.</div>
+      <div class="d-card"><small>Phương pháp ướp / ngâm nóng</small><b>Pomade:</b> Chất béo thơm (mỡ lợn, dầu béo...) lấy từ các loại hoa bằng phương pháp chiết lạnh (ướp) hoặc chiết nóng.</div>
+      <div class="d-card"><small>Tinh chế từ Concrete/Pomade</small><b>Absolute oil:</b> Hòa tan Concrete oil hoặc Pomade trong cồn nồng độ cao, để lạnh cho sáp đông đặc rồi lọc bỏ; phần còn lại đem cất thu hồi dung môi để thu sản phẩm tinh khiết, rất thơm.</div>
+      <div class="d-card"><small>Thu hồi từ nước cất</small><b>Water absolute oil:</b> Chiết phần nước còn lại dạng nhũ dịch sau cất kéo hơi nước bằng dung môi rồi bốc hơi thu hồi.</div>
+      </div>
+  </details>
+
+  <details>
+    <summary>2. Cấu tạo & Phân loại hóa học</summary>
+    <div class="dl-body">
+      <p>Căn cứ vào cấu tạo phân tử, tinh dầu được chia thành 4 nhóm chính:</p>
+      <div class="tw"><table class="tbl">
+        <tr><th>Nhóm phân loại</th><th>Đặc điểm</th><th>Ví dụ tiêu biểu</th></tr>
+        <tr><td><b>1. Hợp chất aliphatic</b></td><td>Chuỗi carbon mạch thẳng/nhánh, có thể chứa liên kết không no</td><td>1,3-trans-5-cis-undecatrien (galbanum); Cis-3-hexen-1-ol (Chè); n-octanol/nonanal/decanal (chi Cam quýt).</td></tr>
+        <tr><td><b>2. Terpen & dẫn chất</b><br>(C₅H₈)ₙ</td><td>Monoterpen (C₁₀H₁₆), Sesquiterpen (C₁₅H₂₄), Diterpen (C₂₀H₃₂), Azulen</td><td>• <i>Monoterpen:</i> Menthol (Bạc hà), 1,8-cineol (Tràm), Citral (Màng tang), Citronellal (Sả), Limonen (Cam/Chanh), Camphor/Borneol (Đại bi).<br>• <i>Sesquiterpen:</i> β-caryophylen (Lá lốt), Nerolidol (Hoa bưởi), Azulen.</td></tr>
+        <tr><td><b>3. Dẫn chất nhân thơm</b></td><td>Có vòng benzen (thường tỷ trọng &gt; 1 nếu hàm lượng cao)</td><td>Aldehyd cinnamic (Quế), Trans-anethol (Đại hồi), Eugenol (Hương nhu, Đinh hương), Safrol (Xá xị, Hồi núi), Carvacrol (Húng chanh), Thymol (Men rượu), Methyl chavicol (Húng quế).</td></tr>
+        <tr><td><b>4. Thành phần pha tạp</b></td><td>Chứa dị tố S, N...</td><td>Alicin (Tỏi), Methyl anthranilat (Khế chua), alkyl/alkenyl isothiocyanat.</td></tr>
+      </table></div>
+    </div>
+  </details>
+
+  <details>
+    <summary>3. Tính chất lý – hóa</summary>
+    <div class="dl-body">
+      <h4>Tính chất vật lý</h4>
+      <ul class="l">
+        <li><b>Thể chất:</b> Đa số lỏng. Một số thể rắn: menthol, borneol, camphor, vanilin, heliotropin.</li>
+        <li><b>Màu sắc:</b> Không màu hoặc vàng nhạt (oxy hóa lâu dễ sẫm màu). <i>Azulen</i> màu xanh mực.</li>
+        <li><b>Mùi, vị:</b> Đa số thơm dễ chịu (trừ tinh dầu giun hắc). Vị cay, một số ngọt (Quế, Hồi).</li>
+        <li><b>Chỉ số vật lý:</b> Năng suất quay cực cao; chỉ số khúc xạ 1,4500 – 1,5600.</li>
+      </ul>
+      <h4>Tỷ trọng & Tính chất hóa học</h4>
+      <ul class="l">
+        <li><b>Tỷ trọng &lt; 1 (nhẹ hơn nước):</b> Bạc hà, Tràm, Sả, Cam, Chanh...</li>
+        <li><b>Tỷ trọng &gt; 1 (nặng hơn nước):</b> Quế, Đinh hương, Hương nhu... (giàu aldehyd cinnamic, eugenol, safrol, asaron, methyl salicylat).</li>
+        <li><b>Phản ứng hóa học:</b> Rất dễ bị oxy hóa kèm trùng hợp hóa tạo nhựa.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details>
+    <summary>4. Phân bố tự nhiên & 4 bộ phận tiết</summary>
+    <div class="dl-body">
+      <p><b>Họ giàu tinh dầu:</b> Cần (<i>Apiaceae</i>), Cúc (<i>Asteraceae</i>), Bạc hà (<i>Lamiaceae</i>), Long não (<i>Lauraceae</i>), Sim (<i>Myrtaceae</i>), Cam (<i>Rutaceae</i>), Gừng (<i>Zingiberaceae</i>). Hàm lượng thường 0,1% – 2% (cá biệt: Hồi 5–15%, Đinh hương 15–25%, Màng tang 4–10%).</p>
+      <div class="tw"><table class="tbl">
+        <tr><th>Bộ phận tiết</th><th>Vị trí / Họ thực vật & Ví dụ</th></tr>
+        <tr><td><b>Tế bào tiết</b></td><td>Biểu bì cánh hoa (Hoa hồng) hoặc sâu trong mô (Quế, Long não, Gừng).</td></tr>
+        <tr><td><b>Lông tiết</b></td><td>Họ Bạc hà (<i>Lamiaceae</i>): Bạc hà, Hương nhu.</td></tr>
+        <tr><td><b>Túi tiết</b></td><td>Họ Sim (<i>Myrtaceae</i>): Tràm, Bạch đàn, Đinh hương; vỏ họ Cam.</td></tr>
+        <tr><td><b>Ống tiết</b></td><td>Họ Cần (<i>Apiaceae</i>): Tiểu hồi, hạt mùi.</td></tr>
+      </table></div>
+      <div class="warn">Thành phần trong cùng 1 cây có thể giống nhau (vỏ và lá Quế <i>C. cassia</i> đều giàu aldehyd cinnamic) hoặc rất khác nhau (Vù hương/Xá xị <i>C. parthenoxylon</i>: gỗ giàu safrol, lá giàu methyleugenol/linalol).</div>
+    </div>
+  </details>
+
+  <details open>
+    <summary>5. Phân biệt 4 phương pháp chiết tách</summary>
+    <div class="dl-body">
+      <div class="ext-tabs" id="dlExtTabs">
+        ${DL_EXT.map((x,i)=>`<button type="button" data-i="${i}" class="${i===0?"on":""}">${x.t}</button>`).join("")}
+      </div>
+      <div class="ext-pane" id="dlExtPane">${DL_EXT[0].b}</div>
+      <h4>Bảng so sánh nhanh</h4>
+      <div class="tw"><table class="tbl">
+        <tr><th>Tiêu chí</th><th>Cất kéo hơi nước</th><th>Chiết dung môi / CO₂</th><th>Phương pháp ướp</th><th>Phương pháp ép</th></tr>
+        <tr><td><b>Đối tượng</b></td><td>Đa số dược liệu (lá, thân, rễ, quả, gỗ)</td><td>Hoa mỏng manh, tinh dầu quý</td><td>Hoa tươi dễ mất mùi bởi nhiệt</td><td>Chỉ vỏ quả chi <i>Citrus</i> (Cam, Chanh, Bưởi)</td></tr>
+        <tr><td><b>Nguyên lý</b></td><td>Hơi nước kéo hơi tinh dầu không trộn lẫn</td><td>Hòa tan chọn lọc bằng dung môi / CO₂ STH</td><td>Hấp thụ vào chất béo ở nhiệt độ thường</td><td>Lực cơ học phá vỡ túi tiết ngoài vỏ</td></tr>
+        <tr><td><b>Sản phẩm</b></td><td>Tinh dầu nguyên chất (qua bình Florentin)</td><td>Concrete, Absolute, CO₂ extract</td><td>Pomade → Absolute oil</td><td>Tinh dầu lẫn dịch ép chứa nhiều pectin</td></tr>
+        <tr><td><b>Ưu / Nhược</b></td><td>Rẻ, phổ biến; dễ biến mùi do nhiệt</td><td>Rất thơm, giữ mùi gốc; CO₂ rất đắt</td><td>Hương tự nhiên tinh tế; tốn công, đắt đỏ</td><td>Giữ mùi tươi; cần lọc/ly tâm pectin</td></tr>
+      </table></div>
+    </div>
+  </details>
+
+  <details>
+    <summary>6. Kiểm nghiệm & Ghi nhận tài liệu</summary>
+    <div class="dl-body">
+      <ul class="l">
+        <li><b>Kiểm nghiệm:</b> Cảm quan, hằng số vật lý (tỷ trọng, chỉ số khúc xạ, góc quay cực), chỉ số hóa học (acid, ester, acetyl), định tính (TLC, GC). Định lượng bằng cất kéo hơi nước (thêm <i>xylen</i> nếu tinh dầu nặng hơn nước).</li>
+        <li><b>Ghi nhận trong tài liệu / Y học cổ truyền:</b> Tiêu hóa/lợi mật (Gừng, Riềng, Tía tô), kháng khuẩn hô hấp (Bạch đàn, Bạc hà), diệt ký sinh trùng (tinh dầu giun, thymol, artemisinin), chống viêm (Tràm).</li>
+        <li><b>Thực phẩm & Mỹ phẩm:</b> Gia vị bảo quản (Quế, Hồi, Đinh hương), hương liệu bánh kẹo/nước hoa/xà phòng. <i>Lưu ý liều tối đa vì tinh dầu có thể gây độc.</i></li>
+      </ul>
+    </div>
+  </details>
+
+  <details open>
+    <summary>7. Danh mục tham khảo (24 loài)</summary>
+    <div class="dl-body">
+      <input id="dlSearch" type="search" placeholder="Tìm tên cây, tên khoa học, hoạt chất (eugenol, cineol, safrol, linalol)...">
+      <div class="tw"><table class="tbl">
+        <thead><tr><th>Tên dược liệu</th><th>Bộ phận & Hàm lượng</th><th>Thành phần chính</th><th>Ghi chú</th></tr></thead>
+        <tbody id="dlTbody"></tbody>
+      </table></div>
+      <p class="sub" style="margin-top:8px">Nguồn tổng hợp: Dược Liệu Học – Tinh Dầu</p>
+    </div>
+  </details>
+  ${footH()}`;
+
+  const renderPlants = q => {
+    const t = norm(q);
+    const list = DL_PLANTS.filter(r => !t || norm(r.join(" ")).includes(t));
+    $("#dlTbody").innerHTML = list.length
+      ? list.map(r => `<tr><td><b>${esc(r[0])}</b><br><i style="font-size:12px;color:var(--mute)">${esc(r[1])}</i></td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td>${esc(r[4])}</td></tr>`).join("")
+      : `<tr><td colspan="4" style="text-align:center;color:var(--mute)">Không tìm thấy dược liệu phù hợp.</td></tr>`;
+  };
+  renderPlants("");
+  $("#dlSearch").oninput = e => renderPlants(e.target.value);
+  $("#dlExtTabs").onclick = e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    $("#dlExtTabs").querySelectorAll("button").forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    $("#dlExtPane").innerHTML = DL_EXT[+b.dataset.i].b;
+  };
+}
+
 function about(){document.title=ABT;{const md=document.querySelector('meta[name="description"]');if(md)md.content=ABD}app.innerHTML=`<div style="text-align:center;margin-top:6px"><img src="/images/logo.png" alt="Logo MINHTUBIO – Tinh dầu thiên nhiên" style="width:190px;max-width:60%;height:auto"></div><div class="sec" style="margin-top:4px"><h2>Về MINHTUBIO</h2></div><div class="box"><p style="margin-top:0">MINHTUBIO bắt đầu từ chính vùng đất Miền Ấn Trà. Nơi núi Ấn lặng lẽ soi bóng xuống dòng sông Trà, nơi Bờ xe nước vẫn mượn sức sông Trà để đưa nước lên đồng, chậm rãi mà bền bỉ.</p><p>Có những mùi hương cứ thế đi cùng quê nhà, quen đến mức chẳng cần gọi tên. Tinh dầu MINHTUBIO chắt lọc tinh chất từ sả chanh, quế, bưởi… theo hướng giữ trọn nguyên bản, để hương thơm vẫn là hương thơm quen thuộc của quê mình.</p><p>Từ tình yêu với những mùi hương ấy, chúng tôi muốn mang tinh dầu thiên nhiên nguyên chất của quê hương đến với mọi gia đình. Mỗi giọt dầu đi từ lá cây, qua công đoạn chưng cất, rồi nằm gọn trong chiếc chai nhỏ trên tay bạn.</p><p>Chúng tôi không vội. Chúng tôi chọn đi từng bước nhỏ, giữ trọn hương thơm tự nhiên và sự tử tế với khách hàng. “Hương Thơm Miền Ấn Trà” là lời hẹn ấy.</p><p>Cảm ơn bạn đã dừng lại đọc đôi dòng tản mạn này.</p></div>
 <div class="box"><h3>Quy trình và tiêu chuẩn</h3><ol><li>Chọn lọc nguyên liệu thực vật sạch.</li><li>Chiết xuất tinh dầu bằng chưng cất hơi nước hoặc ép lạnh.</li><li>Kiểm nghiệm chất lượng, kết quả thử nghiệm số 20050226/KQKN tại Trung tâm Ứng dụng và Dịch vụ Khoa học và Công nghệ Quảng Ngãi.</li><li>Đóng chai, dán nhãn và truy xuất theo mã lô.</li></ol></div>
 <div class="sec"><h2>Liên hệ</h2></div><div class="box"><dl><dt>HOTLINE/ZALO</dt><dd>${CFG.phones.map(x=>`<a href="tel:${x.n}">${x.s}</a>`).join(" - ")}</dd><dt>Email</dt><dd><a href="mailto:${CFG.email}">${CFG.email}</a></dd><dt>Địa chỉ</dt><dd>502 Phan Đình Phùng, phường Nghĩa Lộ, tỉnh Quảng Ngãi</dd></dl>
@@ -227,7 +383,7 @@ function about(){document.title=ABT;{const md=document.querySelector('meta[name=
 ${footH()}`;}
 function route(){let hs=location.hash.replace(/^#\/?/,"");{const ph=pathHs();if(ph){if(location.hash==="")hs=ph;else if(history.replaceState)history.replaceState(null,"","/"+location.hash)}}document.title=T0;{const md=document.querySelector('meta[name="description"]');if(md)md.content=D0}const h=hs.split("/"),r=h[0]||"home";
  document.querySelectorAll("#nav a").forEach(a=>a.classList.toggle("on",a.dataset.r===(r==="home"||r===""?"home":r==="hinh"?"sp":r)));
- ({home,sp:()=>h[1]?detail(h[1],h[2]):list(),hinh:list,cn:guide,ve:about}[r]||home)();scrollTo(0,0)}
+ ({home,sp:()=>h[1]?detail(h[1],h[2]):list(),hinh:list,cn:guide,dl:duocLieu,ve:about}[r]||home)();scrollTo(0,0)}
 const gimg=(p,l)=>`<span class="gi"><img src="/images/${p.id}-${l.id}.jpg${IMV}" alt="${esc(l.name(p))} MINHTUBIO" loading="lazy" onerror="if(!this.dataset.f&&${GEN(l)}){this.dataset.f=1;this.src='/images/${p.id}.jpg${IMV}'}else{var q=this.parentNode;q.classList.add('nb');q.innerHTML=bottle('${COL[p.id]}')}"></span>`;
 const IMV="?v=20261223c";
 const GEN=l=>(!l||l.id==="nc"||l.id==="ls")?1:0;
